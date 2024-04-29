@@ -1,0 +1,22 @@
+body .toastNotification{
+    border-radius: 2px;
+    border-left: 4px solid;
+}
+
+body .notifyAlert{
+    background-color: rgb(240, 229, 128);
+    border-color: rgb(161 145 0);
+    color: rgb(12, 12, 17);    
+}
+
+body .notifySuccess{
+    background-color: rgba(227, 253, 235, 1);
+    border-color: rgba(38, 179, 3, 1);
+    color: rgba(60, 118, 61, 1);
+}
+
+body .notifyError{
+    background-color: rgba(248, 215, 218, 1);
+    border-color: rgba(220, 53, 69, 1);
+    color: rgba(114, 28, 36,1);
+}
