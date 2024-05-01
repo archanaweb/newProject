@@ -11,7 +11,7 @@ export const ContentWrapper  = styled.div`
         -moz-transition: -moz-transform 0.3s ease-in-out, margin 0.3s ease-in-out;
         -o-transition: -o-transform 0.3s ease-in-out, margin 0.3s ease-in-out;
         transition: transform 0.3s ease-in-out, margin 0.3s ease-in-out;
-        margin-left: 220px;
+        margin-left: 200px;
         z-index: 820;
     } 
     

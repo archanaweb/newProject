@@ -9,7 +9,7 @@ const Header = () => {
     return (
         <HeaderTop>
             <Toaster />
-            <NotificationBar />
+            {/* <NotificationBar /> */}
             <TopBar />            
         </HeaderTop>
     );

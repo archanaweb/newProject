@@ -9,14 +9,15 @@ export const StatBox = styled.div`
         -webkit-transition: all .4s;
         transition: all .4s;
         border: 1px solid #fff;
-        -webkit-box-shadow: 0 2px 4px rgb(15 34 58 / 12%);
-        box-shadow: 0 2px 4px rgb(15 34 58 / 12%);
 
         .card-body{
             padding: 1rem 1rem;
+            h4{
+                font-size: 14px
+            }
 
             .title {
-                font-size: 13px;
+                font-size: 12px;
                 font-weight: 600;
             }
 
@@ -39,8 +40,9 @@ export const StatBox = styled.div`
             .cardFooter{
 
                 h4 {
-                    font-size: 20px;
-                    color: #222;
+                    font-size: 26px;
+                    color: #494949;
+                    font-weight: bold;
                 }
 
                 a {

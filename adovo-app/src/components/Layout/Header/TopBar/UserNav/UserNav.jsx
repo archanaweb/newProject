@@ -10,7 +10,6 @@ const UserNav = () => {
     
     return (
         <ul className="usernav">  
-
             <li className="nav-item">
                 <button className="nav-link d-flex" onClick={() => dispatch(toggleUserProfileDropdownMenu())}>
                     <img className="rounded header-profile-user" src="/img/avatar.jpg" alt="" />
