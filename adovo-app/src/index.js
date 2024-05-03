@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import * as ReactDOM from 'react-dom/client';
 import {ThemeProvider} from "styled-components";
 import { Provider } from "react-redux";
 
@@ -8,8 +8,8 @@ import theme from './theme/Theme';
 import GlobalStyles from './theme/GlobalStyles';
 import store from "./redux/configureStore";
 
-
-ReactDOM.render(
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
     <React.StrictMode>
         <Provider store={store}>
             <ThemeProvider theme={theme.lightTheme}>
@@ -19,7 +19,6 @@ ReactDOM.render(
                 </>
             </ThemeProvider>
         </Provider>
-    </React.StrictMode>,
-    document.getElementById('root')
+    </React.StrictMode>
 );
 

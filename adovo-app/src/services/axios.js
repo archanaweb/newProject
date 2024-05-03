@@ -5,27 +5,16 @@ const axiosClient = axios.create();
 
 axiosClient.defaults.baseURL = process.env.REACT_APP_SERVER_BASE_URL;
 
-const defaultHeader = {
-    'ContentType': 'application/json',
-    'Accept': 'application/json',
-};
-
-axiosClient.defaults.headers.get = defaultHeader;
-axiosClient.defaults.headers.post = defaultHeader;
-axiosClient.defaults.headers.put = defaultHeader;
-axiosClient.defaults.headers.delete = defaultHeader;
+axiosClient.defaults.headers.common['Content-Type'] = 'application/json';
+axiosClient.defaults.headers.common['Accept'] = 'application/json';
 
 //All request will wait 2 seconds before timeout
 axiosClient.defaults.timeout = 100000;
 
-
 // Add a request interceptor
 axiosClient.interceptors.request.use(function (config) {
     // Do something before request is sent
-    config.headers.post['Authorization'] = 'Bearer '+ getJwtTokenFromLocalStorage()
-    config.headers.get['Authorization'] = 'Bearer '+ getJwtTokenFromLocalStorage()
-    config.headers.put['Authorization'] = 'Bearer '+ getJwtTokenFromLocalStorage()
-    config.headers.delete['Authorization'] = 'Bearer '+ getJwtTokenFromLocalStorage()
+    config.headers['Authorization'] = 'Bearer '+ getJwtTokenFromLocalStorage()
     return config;
   }, function (error) {
     // Do something with request error
