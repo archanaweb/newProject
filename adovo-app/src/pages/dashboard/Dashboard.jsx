@@ -42,7 +42,7 @@ const Dashboard  = () => {
                     <Crate />
                     <ProfitStat />
                     <RoiStat />
-                <div className="p-2 h-100 col-xl-3 col-md-6 statsCard pl-0 pr-0 bg-primary text-white balanceData">
+                <div className="p-2 h-100 col-md-3 statsCard pl-0 pr-0 bg-primary text-white balanceData">
                     <h3 className="h6">Balance</h3>
                     <div className="d-flex justify-content-start">
                         <div className="mr-3">

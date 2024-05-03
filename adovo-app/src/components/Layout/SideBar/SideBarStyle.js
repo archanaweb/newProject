@@ -60,7 +60,9 @@ export const MainSidebar = styled.aside`
       font-weight: 500;
       color: #777d74;
       position: relative;
-      display: block;
+      display: flex;
+      justify-content: start;
+      align-items: center;
     }
     .sidebar-menu > li > a i.menuIcon{
       margin-right: 2px;
@@ -70,7 +72,8 @@ export const MainSidebar = styled.aside`
       line-height: 40px;
       text-align: center;
       border-radius: 4px;
-      font-size: 16px;
+      font-size: 22px;
+      color: #343434;
     }      
     .sidebar-menu > li.active a i {
         color: #fff;
@@ -113,6 +116,11 @@ export const MainSidebar = styled.aside`
       -o-transform: rotate(90deg);
       transform: rotate(90deg);
     }
+    .pull-right-container i {
+      color: #343434;
+      font-size: 16px;
+      font-weight: bold !important;
+  }
     .sidebar-menu .active > .treeview-menu {
       display: block;
     }

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import AvatarEditor from 'react-avatar-editor';
+// import AvatarEditor from 'react-avatar-editor';
 import { useDispatch } from 'react-redux';
 import {
   closeProfileImage,
@@ -119,7 +119,7 @@ const ProfileImageUpload = () => {
                   />
                   {showControls && image && (
                     <div>
-                      <AvatarEditor
+                      {/* <AvatarEditor
                         ref={editorRef}
                         image={image}
                         width={250}
@@ -128,7 +128,7 @@ const ProfileImageUpload = () => {
                         color={[255, 255, 255, 0.6]} // RGBA
                         scale={zoom}
                         rotate={0}
-                      />
+                      /> */}
                       <br />
                       <input
                         type="range"

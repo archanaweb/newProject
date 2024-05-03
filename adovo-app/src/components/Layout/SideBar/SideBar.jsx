@@ -67,7 +67,7 @@ const SideBar = () => {
                 <i className="lar la-comment-dots menuIcon"></i>
                 <span>Campaigns</span>
                 <span className="pull-right-container">
-                  <i className="las la-chevron-right right pull-right fa-angle-left"></i>
+                  <i className="las la-angle-right"></i>
                 </span>
               </Link>
               <ul className="treeview-menu">
@@ -119,7 +119,7 @@ const SideBar = () => {
               <i className="las la-chart-pie menuIcon"></i>
               <span>Reports</span>
               <span className="pull-right-container">
-                <i className="las la-chevron-right right pull-right fa-angle-left"></i>
+                <i className="las la-angle-right"></i>
               </span>
             </Link>
             <ul className="treeview-menu">
@@ -176,7 +176,7 @@ const SideBar = () => {
                 <i className="lar la-chart-bar menuIcon"></i>
                 <span>Transactions</span>
                 <span className="pull-right-container">
-                  <i className="las la-chevron-right right pull-right fa-angle-left"></i>
+                  <i className="las la-angle-right"></i>
                 </span>
               </Link>
               <ul className="treeview-menu">

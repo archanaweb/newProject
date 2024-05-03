@@ -1,6 +1,6 @@
 import React from 'react';
-import Loader from "react-loader-spinner";
-import "react-loader-spinner/dist/loader/css/react-spinner-loader.css";
+import { Audio } from 'react-loader-spinner'
+// import "react-loader-spinner/dist/loader/css/react-spinner-loader.css";
 import styled from 'styled-components';
 import { useSelector } from 'react-redux';
 import { tr } from 'date-fns/locale';
@@ -35,14 +35,15 @@ const TrakleadLoader = () => {
     if(!show) return null;
     return (
         <LoadingWrapper>
-            <Loader
-                visible={true}
-                type="Bars"
-                wrapperStyle="ccfcf"                
-                color="#00BFFF"
-                height={80}
-                width={80}
-            />
+            <Audio
+                height="80"
+                width="80"
+                radius="9"
+                color="green"
+                ariaLabel="loading"
+                wrapperStyle
+                wrapperClass
+                />
         </LoadingWrapper>
     )
 }

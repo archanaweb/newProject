@@ -2,7 +2,7 @@ import React from "react";
 
 const RoiStat  = () => {
     return (        
-        <div className="col-xl-3 col-md-6 statsCard pl-0 pr-0">
+        <div className="col-md-3 statsCard pl-0 pr-0">
             <div className="card">
               <div className="card-body">
               <h4 className="h6 text-dark font-weight-bold">ROI</h4>
