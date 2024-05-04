@@ -412,7 +412,7 @@ const countries = [
       "label": "India"
     },
     {
-      "value": "value",
+      "value": "ID",
       "label": "Indonesia"
     },
     {
