@@ -1,6 +1,10 @@
 import styled from "styled-components";
 
 export const PublisherList = styled.div`
+.list_box {
+    border: none;
+    box-shadow: 0px 2px 12px #c4c4c44a;
+}
 .statusInactive {
     background: #ff000099;
     padding: 2px 6px;
@@ -15,7 +19,7 @@ export const PublisherList = styled.div`
     color: #fff;
     font-size: 10px;
 }
-    
+
     .topFilter {
         display: block;
         flex-wrap: nowrap;

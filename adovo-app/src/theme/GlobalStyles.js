@@ -100,6 +100,7 @@ const GlobalStyles  = createGlobalStyle`
       transform: translate(100%);
       transition: all .4s;
       padding: 10px;
+      overflow-y: auto;
   }
   .addModal.openModal{
       transform: translate(0);
@@ -115,6 +116,32 @@ const GlobalStyles  = createGlobalStyle`
   .closeButton:hover{
     background: #ddd;
   }
+  .addForm label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .addForm .form-control {
+    border-radius: 12px;
+    border: 1.3px solid #a5a7a9;
+    font-size: 13px;
+  }
+  .form-group{
+    width: 100%
+  }
+  .form-control::placeholder {
+    font-size: 12px;
+    color: #b9b9b9;
+}
+select:invalid {
+  color: red;
+}
+input[type=checkbox] + label {
+  cursor: pointer;
+  padding: 0.2em;
+  margin: 0
+}
+
 `
 
 export default GlobalStyles;
