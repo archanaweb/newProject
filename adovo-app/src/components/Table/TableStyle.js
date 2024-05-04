@@ -10,7 +10,18 @@ export const TableWrapper = styled.div`
     .managerStag img{
         width: 25px;
         border-radius: 50px;
-    }    
+    }  
+    .table-responsive::-webkit-scrollbar {
+        border-radius: 5px;
+        height: 4px;
+    } 
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+    .table-responsive::-webkit-scrollbar-track{
+        background: #f1f1f1;
+    }
        
     .table{
         margin-bottom: 0;
@@ -21,7 +32,7 @@ export const TableWrapper = styled.div`
     }
     
     .table tr:hover{
-        background: #d7d7d7 ! important;
+        background: #f6fbff ! important;
         cursor: pointer;
     }
     
@@ -41,10 +52,10 @@ export const TableWrapper = styled.div`
     .table tr th{
         font-size: 12px;
         color: #f8f8f8;
-        background: #67708b;   
-        padding: 5px 10px;
+        background: #5373d1;   
+        padding: 12px 10px;
         border-left: 1px solid #f3f3f3;
-        font-weight: 200;
+        text-wrap: nowrap;
     }
     
     .table tr:nth-child(even){
@@ -64,14 +75,15 @@ export const TableWrapper = styled.div`
         white-space: nowrap;
         padding: 6px 10px;
         border-left: 1px solid #f3f3f3;
+        text-wrap: nowrap;
     }
     
-    .table tbody:before {
-        content: "-";
-        display: block;
-        line-height: 5px;
-        color: transparent;
-    }
+    // .table tbody:before {
+    //     content: "-";
+    //     display: block;
+    //     line-height: 5px;
+    //     color: transparent;
+    // }
     
     .table tr td .nav-link{
         padding: 0;
@@ -109,7 +121,6 @@ export const TableWrapper = styled.div`
 
 `
 export const TablePaginate = styled.div` 
-    padding: 4px 0 4px;
 
     .totalResult p {
         font-size: 12px;
@@ -127,22 +138,27 @@ export const TablePaginate = styled.div`
         border: 1px solid #dee2e6;
         height: 28px;
         width: 40px;
+        border-radius: 4px;
+    }
+    button:hover {
+        background-color: #ddd;
+        cursor: pointer;
     }
 
     .pageIndex{
         padding: 4px 10px;
-        color: #2e4887;
+        color: #fff;
         text-align: center;
         font-size: 12px;
         position: relative;
         margin: 0 4px;
         top: -1px;
-        line-height: 1.25;
-        background-color: #fff;
+        background-color: #5373d1;
         border: 1px solid #dee2e6;
         height: 28px;
         min-width: 40px;
         display: inline-block;
+        border-radius: 5px;
     }
 
     .goToPage{
@@ -161,6 +177,7 @@ export const TablePaginate = styled.div`
         background-color: #fff;
         border: 1px solid #dee2e6;
         height: 30px;
+        border-radius: 4px;
     }
 
     select{
@@ -173,10 +190,14 @@ export const TablePaginate = styled.div`
         background-color: #fff;
         border: 1px solid #dee2e6;
         height: 30px;
+        border-radius: 4px;
     }
 
     input:focus, select:focus{
         outline:none;
+    }
+    .pagination {
+        padding: 12px;
     }
 
 `

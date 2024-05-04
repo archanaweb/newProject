@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 import countries from "../../../../services/country";
@@ -7,37 +7,58 @@ import {
     setCountryFilterValue,
     setManagerFilterValue
 } from "../../../../redux/reducers/publisher/publisherSlice";
+import { CREATE_PUBLISHER } from "../../../../constants/permission";
+import CheckPermission from "../../../../components/UI/CheckPermission";
+import { Link } from "react-router-dom";
+import ActionFilter from "./ActionFilter";
 
 
 
 
-const TopFilter  = () => {
-    
+const TopFilter  = ({openModal,setOpenModal}) => {
     const statusFilterValue = useSelector(state => state.publisher.statusFilterValue);
     const countryFilterValue = useSelector(state => state.publisher.countryFilterValue);
     const managerFilterValue = useSelector(state => state.publisher.managerFilterValue);
     const dispatch = useDispatch();
     const users = useSelector(state => state.userDetail.dropdownUsers);
+    useEffect(()=> {
+        console.log('openModal', openModal)
+    }, [openModal])
     
     return (      
         <div className="topFilter pt-3">
             <div className="row align-items-center m-0">
-                <div className="col-lg-9 col-sm-12">
-                    <div className="row align-items-center">
-                        <select name="pub_status" value={statusFilterValue} onChange={(e) => dispatch(setStatusFilterValue({status: e.target.value}))} className="form-control selectConrol">
-                            <option value="">All Status</option>
-                            <option value="ACTIVE">Active</option>
-                            <option value="INACTIVE">Inactive</option>
-                            <option value="PENDING">Pending</option>
-                        </select>
-                        <select name="pub_status" value={managerFilterValue} onChange={(e) => dispatch(setManagerFilterValue({manager: e.target.value}))} className="form-control selectConrol">
-                            <option value="">All Manager</option>
-                            {users? users.map(item => <option key={item.value} value={item.value}>{item.label}</option>): null}
-                        </select>                  
-                        <select name="pub_status" value={countryFilterValue} onChange={(e) => dispatch(setCountryFilterValue({country: e.target.value}))} className="form-control selectConrol">
-                            <option value="">All Country</option>
-                            {countries.map(country => <option key={country.key} value={country.key}>{country.label}</option>)}
-                        </select>
+                <div className="col-lg-12 ">
+                    <div className="row align-items-center justify-content-end">
+                        <div className="col-md-4 p-0">
+                            <ActionFilter />
+                        </div>
+                        <div className="col-md-8">
+                            <div className="d-flex align-items-center justify-content-end gap-2">
+                            <CheckPermission permission={CREATE_PUBLISHER}>
+                                {/* <Link to="/publisher/add/" className="btnaddPublisher btn-link col-lg-3 rounded">
+                                <i className="fa-solid fa-user-plus"></i> Add Publisher
+                                </Link> */}
+                                <button className="btnaddPublisher btn-link col-lg-3 rounded" onClick={()=> setOpenModal(true)}>
+                                <i className="fa-solid fa-user-plus"></i> Add Publisher
+                                </button>
+                            </CheckPermission>
+                                <select name="pub_status" value={statusFilterValue} onChange={(e) => dispatch(setStatusFilterValue({status: e.target.value}))} className="form-control selectConrol">
+                                    <option value="">All Status</option>
+                                    <option value="ACTIVE">Active</option>
+                                    <option value="INACTIVE">Inactive</option>
+                                    <option value="PENDING">Pending</option>
+                                </select>
+                                <select name="pub_status" value={managerFilterValue} onChange={(e) => dispatch(setManagerFilterValue({manager: e.target.value}))} className="form-control selectConrol">
+                                    <option value="">All Manager</option>
+                                    {users? users.map(item => <option key={item.value} value={item.value}>{item.label}</option>): null}
+                                </select>                  
+                                <select name="pub_status" value={countryFilterValue} onChange={(e) => dispatch(setCountryFilterValue({country: e.target.value}))} className="form-control selectConrol">
+                                    <option value="">All Country</option>
+                                    {countries.map(country => <option key={country.key} value={country.key}>{country.label}</option>)}
+                                </select>
+                            </div>
+                        </div>
                     </div>                      
                 </div>
                 {/* <div className="col-lg-3 col-sm-12 text-right p-0">

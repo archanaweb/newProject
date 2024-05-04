@@ -100,16 +100,15 @@ const Table = ({columns, data, fetchData, setSelectedIds, loading, totalCount, p
                     </table>
                 </div>
             </TableWrapper>
-            <TablePaginate className="pagination">
-                <div className="totalResult col-lg-6">
+            <TablePaginate className="pagination justigy-content-between p-2">
+                <div className="totalResult col-lg-5">
                   <p className="m-0 mt-2">
                         Showing {pageIndex === 0 ? (totalCount === 0? 0 : 1) : pageIndex*pageSize + 1} - 
                             {pageIndex === 0 ? (pageSize > totalCount ? totalCount: pageSize) : (pageIndex*pageSize + page.length > totalCount? totalCount : pageIndex*pageSize + page.length)}  
                             {' '} of {' '}{totalCount}{' '} results
                   </p>
                 </div>
-
-                <div className="col-lg-6 text-right">
+                <div className="col-lg-7 d-flex justify-content-end gap-1">
                     <button onClick={() => gotoPage(0)} disabled={!canPreviousPage}>
                     {'<<'}
                     </button>{' '}

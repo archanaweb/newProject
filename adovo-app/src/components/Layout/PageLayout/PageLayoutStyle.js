@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const ContentWrapper  = styled.div`
     min-height: calc(100vh - 101px);
     background-color: #f3f3f3;
-    padding-top: 72px;
+    padding-top: 55px;
     z-index: 800;
     
     &.sidebar-opened {

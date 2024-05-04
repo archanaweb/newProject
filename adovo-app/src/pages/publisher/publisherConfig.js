@@ -23,6 +23,13 @@ export const columnConfig = [
     {
         Header: 'Status',
         accessor: 'status',
+        Cell: ({value}) => {
+            return (
+                <>
+                    <p className={value === 'ACTIVE' ? 'statusActive mb-0' : 'statusInactive mb-0'}>{value}</p>
+                </>
+            )
+        }
     },
     {
         Header: 'Email id',
@@ -71,7 +78,7 @@ export const columnConfig = [
         }
     },
     {
-        Header: ' ',
+        Header: 'Action ',
         Cell: ({ value, row }) => {
             const [show, setShow] = useState('none');
             return (<>

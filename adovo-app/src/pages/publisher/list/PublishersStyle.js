@@ -1,23 +1,36 @@
 import styled from "styled-components";
 
 export const PublisherList = styled.div`
+.statusInactive {
+    background: #ff000099;
+    padding: 2px 6px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 10px;
+}
+.statusActive {
+    background: #1b641bbd;
+    padding: 2px 6px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 10px;
+}
     
     .topFilter {
         display: block;
         flex-wrap: nowrap;
-        padding: 6px 8px;
+        padding: 6px 0px;
         background: #fff;
+        .selectAction[disabled] {
+            display: none;
+        }
     }
 
     .topFilter .form-control.selectConrol{
-        padding: 4px 0;
         cursor: pointer;
         font-size: 13px;
         color: #6e707e;
-        height: 28px;
-        border-radius: 2px;
         width: 110px;
-        margin-right: 8px;
     }
     
     {* *}
@@ -89,10 +102,9 @@ export const PublisherList = styled.div`
         border-radius: 2px;
         padding: 4px 10px;
     } 
-
-    button.btnBulk:disabled{
-        color: #d5d5d5;
-    }
+    // button.btnBulk:disabled{
+    //     color: #d5d5d5;
+    // }
     
     .react-loading-skeleton{
         margin-bottom: 12px;

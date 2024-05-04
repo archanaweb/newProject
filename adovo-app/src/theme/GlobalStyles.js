@@ -73,6 +73,48 @@ const GlobalStyles  = createGlobalStyle`
       border-radius: 6px;
       padding: 4px;
     }
+    .backdrop {
+      background-color: #000000a3;
+        z-index: 9999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100%;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .opened_modal .backdrop {
+      opacity: 1;
+        pointer-events: all;
+    }
+    .addModal{
+      position: fixed;
+      width:40%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      z-index: 99999;
+      background: #fff;
+      box-shadow: 0 2px 2px #444;
+      transform: translate(100%);
+      transition: all .4s;
+      padding: 10px;
+  }
+  .addModal.openModal{
+      transform: translate(0);
+  }
+  .closeButton{
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 2px 8px;
+    transition: all .3s;
+  }
+  
+  .closeButton:hover{
+    background: #ddd;
+  }
 `
 
 export default GlobalStyles;

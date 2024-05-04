@@ -39,34 +39,19 @@ const ActionFilter  = () => {
 
     return (
         <div className="topFilter">
-
-            <div className="row align-items-center m-0">
-                <div className="col-lg-12 p-0">  
-                    <CheckPermission permission={CREATE_PUBLISHER}>
-                        <Link to="/publisher/add/" className="btnaddPublisher btn-link mr-2">
-                            <i className="las la-plus font-size-10"></i> Add Publisher
-                        </Link>
-                    </CheckPermission>
+            <div className="">
+                <div className="selectAction" disabled={rowSelected}>  
                     <CheckPermission permission={UPDATE_PUBLISHER}>
-                        <button className="btnBulk" onClick={() => updateStatus("ACTIVE")} disabled={rowSelected}>
+                        <button className="btnBulk" onClick={() => updateStatus("ACTIVE")} >
                             <i className="las la-check-circle mr-1"></i>Active
                         </button>
-                        <button className="btnBulk" onClick={() => updateStatus("INACTIVE")} disabled={rowSelected}>
+                        <button className="btnBulk" onClick={() => updateStatus("INACTIVE")}>
                             <i className="las la-pause-circle mr-1"></i>Inactive
                         </button>
-                        <button className="btnBulk" onClick={() => updateStatus("PENDING")} disabled={rowSelected}>
+                        <button className="btnBulk" onClick={() => updateStatus("PENDING")}>
                             <i className="las la-times-circle mr-1"></i>Pending
                         </button>
                     </CheckPermission>
-                                        
-                    {/* <a href="#" className="btnBulk float-right">
-                        <i className="las la-plus"></i> Postback
-                    </a>
-                    <a href="#" className="btnBulk float-right">
-                    <   i className="las la-upload"></i> Import
-                    </a> */}
-                          
-                    
                 </div>
 
             </div>
