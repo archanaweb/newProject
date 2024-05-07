@@ -1,6 +1,6 @@
-import {createGlobalStyle} from "styled-components";
+import { createGlobalStyle } from 'styled-components';
 
-const GlobalStyles  = createGlobalStyle`
+const GlobalStyles = createGlobalStyle`
     html,
     body {
       height: 100%;
@@ -17,6 +17,7 @@ const GlobalStyles  = createGlobalStyle`
     .link-text {
       color: #0769f9e8 !important;
       font-weight: bold;
+      font-size:12px
     }
     ::-webkit-scrollbar {
       width: 9px;
@@ -125,9 +126,11 @@ const GlobalStyles  = createGlobalStyle`
     border-radius: 12px;
     border: 1.3px solid #a5a7a9;
     font-size: 13px;
+    
   }
   .form-group{
     width: 100%
+  
   }
   .form-control::placeholder {
     font-size: 12px;
@@ -141,7 +144,10 @@ input[type=checkbox] + label {
   padding: 0.2em;
   margin: 0
 }
+.redstar {
+  color: red;
+}
 
-`
+`;
 
 export default GlobalStyles;

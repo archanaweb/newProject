@@ -1,43 +1,62 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 export const AdvertiserList = styled.div`
     
+.list_box {
+    border: none;
+    box-shadow: 0px 2px 12px #c4c4c44a;
+}
+.statusInactive {
+    background: #ff000099;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 11px;
+    width:80px;
+    font-weight: bold;
+}
+.statusActive {
+    background: #1b641bbd;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 10px;
+    width:80px;
+    font-weight: bold;
+    
+}
+.btnImport {
+    width:80px
+}
+
+.statusPending {
+    background: #FBB117;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 10px;
+    width:80px;
+    font-weight: bold;
+    
+}
+
     .topFilter {
         display: block;
         flex-wrap: nowrap;
-        padding: 6px 8px;
+        padding: 6px 0px;
         background: #fff;
+        .selectAction[disabled] {
+            display: none;
+        }
     }
 
     .topFilter .form-control.selectConrol{
-        padding: 4px 0;
         cursor: pointer;
         font-size: 13px;
         color: #6e707e;
-        height: 28px;
-        border-radius: 2px;
         width: 110px;
-        margin-right: 8px;
     }
-    .content .selectize-input{
-        border: 1px solid #ededed;
-        color: #6e707e;
-        font-size: 12px;
-        padding: 4px 8px;
-    }
-
-    .content .selectize-control.plugin-remove_button .remove-single{
-        right: 7px;
-        top: -4px;
-        font-size: 20px;      
-        text-decoration: none;
-    }
-
-    .content .topFilter form.SearchForm .selectize-control, .content .topFilter .selectize-input{
-        height: auto;     
-        top: auto;
-    }
-
+    
     {* *}
 
     form.ClickForm {
@@ -106,71 +125,16 @@ export const AdvertiserList = styled.div`
         line-height: 20px;
         border-radius: 2px;
         padding: 4px 10px;
-    }
-
-    .managerStag{
-        padding: 5px 0px;
-        border-radius: 100px;
-    }
+    } 
+    // button.btnBulk:disabled{
+    //     color: #d5d5d5;
+    // }
     
-    .managerStag img{
-        width: 25px;
-        border-radius: 50px;
-    }
-    
-    .list{
-        border: 1px solid #67708b42;
-    }
-    
-    .list .table{
-        margin-bottom: 0;
-    }
-    
-    .list .table tr{
-        border-bottom: 1px solid #eee;
-    }
-    
-    .list .table tr:hover{
-        background: #d7d7d7 ! important;
-        cursor: pointer;
-    }
-    
-    .isChecked {
-      background: #d7d7d7 ! important;
-      color: #67708b ! important;
-    }
-    
-    .list .table tr.isChecked td{
-        color: #67708b ! important;
-    }
-    
-    .list .table tr.isChecked td a{
-        color: #67708b;
-    }
-    
-    .list .table tr th{
-        font-size: 12px;
-        color: #f8f8f8;
-        background: #67708b;   
-        padding: 5px 10px;
-        border-left: 1px solid #f3f3f3;
-        font-weight: 200;
-    }   
-    
-    .list .table tbody:before {
-        content: "-";
-        display: block;
-        line-height: 5px;
-        color: transparent;
-    }  
-
-    button.btnBulk:disabled{
-        color: #d5d5d5;
-    }
-
     .react-loading-skeleton{
         margin-bottom: 12px;
         line-height: 2;
     }
 
-`
+    
+
+`;

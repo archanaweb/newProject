@@ -19,7 +19,7 @@ export const columnConfig = [
           <Link
             className="link-text"
             to={`/advertiser/detail/${row.values.id}`}
-          >{`#${row.values.id} ${value}`}</Link>
+          >{` ${value}`}</Link>
         </>
       );
     },
@@ -27,6 +27,32 @@ export const columnConfig = [
   {
     Header: 'Status',
     accessor: 'status',
+    Cell: ({ value }) => {
+      if (value === 'ACTIVE') {
+        return (
+          <p className="statusActive mb-0 text-center">
+            <i class="fa-solid fa-circle-check"></i>
+
+            {value}
+          </p>
+        );
+      } else if (value === 'PENDING') {
+        return (
+          <p className="statusPending mb-0 text-center ">
+            <i class="fa-solid fa-circle-xmark"></i>
+            {value}
+          </p>
+        );
+      } else {
+        return (
+          <p className="statusInactive mb-0 text-center ">
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            {value}
+          </p>
+        );
+      }
+    },
   },
   {
     Header: 'Email id',
@@ -42,7 +68,7 @@ export const columnConfig = [
           <Link
             className="link-text"
             to={`/manager/detail/${value}`}
-          >{`#${value} ${getManager(value)}`}</Link>
+          >{`${getManager(value)}`}</Link>
         </>
       );
     },
@@ -88,15 +114,15 @@ export const columnConfig = [
     },
   },
   {
-    Header: ' ',
+    Header: 'Action',
     Cell: ({ value, row }) => {
       const [show, setShow] = useState('none');
       return (
         <>
-          <div className="dropdown text-right">
+          <div className="dropdown text-left">
             <svg
               onClick={() =>
-                show === 'none' ? setShow('block') : setShow('none')
+                show === 'none' ? setShow('inline-block') : setShow('none')
               }
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -109,7 +135,7 @@ export const columnConfig = [
             </svg>
             <div
               style={{ display: show }}
-              className="dropdown-menu dropdown-menu-lg dropdown-menu-right"
+              className=" relative dropdown-menu dropdown-menu-lg dropdown-menu-left"
             >
               <Link
                 to={`/advertiser/detail/${row.values.id}`}
