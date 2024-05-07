@@ -31,7 +31,7 @@ export const columnConfig = [
       if (value === 'ACTIVE') {
         return (
           <p className="statusActive mb-0 text-center">
-            <i class="fa-solid fa-circle-check"></i>
+            <i className="fa-solid fa-circle-check"></i>
 
             {value}
           </p>

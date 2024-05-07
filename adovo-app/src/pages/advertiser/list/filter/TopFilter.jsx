@@ -93,8 +93,8 @@ const TopFilter = ({ openModal, setOpenModal }) => {
                   className="form-control selectConrol"
                 >
                   <option value="">All Country</option>
-                  {countries.map((country) => (
-                    <option key={country.key} value={country.key}>
+                  {countries.map((country, i) => (
+                    <option key={i} value={country.key}>
                       {country.label}
                     </option>
                   ))}

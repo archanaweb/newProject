@@ -33,7 +33,7 @@ const Advertisers = () => {
     <>
       <PageLayout>
         <h3 className="p-1 h6 text-primary">
-          <i class="fas fa-user-tie"></i> Advertisers
+          <i className="fas fa-user-tie"></i> Advertisers
         </h3>
         <AdvertiserList className="row m-0">
           <div className="col-lg-12 p-0">
@@ -60,7 +60,7 @@ const Advertisers = () => {
           <form className="addForm">
             <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
               <div className="form-group">
-                <label id="email-label" for="email">
+                <label id="email-label" htmlFor="email">
                   Email<span className="redstar">*</span>
                 </label>
 
@@ -74,7 +74,7 @@ const Advertisers = () => {
                 />
               </div>
               <div className="form-group">
-                <label id="name-label" for="name">
+                <label id="name-label" htmlFor="name">
                   Contact Person<span className="redstar">*</span>
                 </label>
                 <input
@@ -89,7 +89,7 @@ const Advertisers = () => {
             </div>
             <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
               <div className="form-group">
-                <label for="status">
+                <label htmlFor="status">
                   Status<span className="redstar">*</span>
                 </label>
                 <select className="form-control" id="status">
@@ -101,7 +101,7 @@ const Advertisers = () => {
                 </select>
               </div>
               <div className="form-group">
-                <label for="company">
+                <label htmlFor="company">
                   Company Name<span className="redstar">*</span>
                 </label>
                 <input
@@ -114,7 +114,7 @@ const Advertisers = () => {
             </div>
             <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
               <div className="form-group">
-                <label for="country">
+                <label htmlFor="country">
                   Country<span className="redstar">*</span>
                 </label>
                 <input
@@ -125,7 +125,7 @@ const Advertisers = () => {
                 />
               </div>
               <div className="form-group">
-                <label for="contact">
+                <label htmlFor="contact">
                   Contact<span className="redstar">*</span>
                 </label>
                 <input
@@ -138,7 +138,7 @@ const Advertisers = () => {
             </div>
             <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
               <div className="form-group">
-                <label for="password">
+                <label htmlFor="password">
                   Password<span className="redstar">*</span>
                 </label>
                 <input
@@ -149,7 +149,7 @@ const Advertisers = () => {
                 />
               </div>
               <div className="form-group">
-                <label for="confirmPassword">
+                <label htmlFor="confirmPassword">
                   Confirm Password<span className="redstar">*</span>
                 </label>
                 <input
@@ -169,12 +169,12 @@ const Advertisers = () => {
                 checked={isChecked}
                 onChange={handleCheckboxChange}
               />
-              <label for="fruit1">Advance</label>
+              <label htmlFor="fruit1">Advance</label>
             </div>
             {isChecked && (
               <div>
                 <div className="form-group mt-2">
-                  <label for="manager">Manager</label>
+                  <label htmlFor="manager">Manager</label>
                   <select className="form-control mt-1" id="manager">
                     <option value="" className="hidden-option" hidden>
                       Select
@@ -185,7 +185,7 @@ const Advertisers = () => {
                 </div>
                 <div className="d-flex justify-content-between align-items-center gap-4 mb-3 mt-2">
                   <div className="form-group">
-                    <label for="skype">Skype</label>
+                    <label htmlFor="skype">Skype</label>
                     <input
                       type="text"
                       className="form-control"
@@ -194,7 +194,7 @@ const Advertisers = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label for="ReferanceId">Referance Id</label>
+                    <label htmlFor="ReferanceId">Referance Id</label>
                     <input
                       type="text"
                       className="form-control"
@@ -204,7 +204,7 @@ const Advertisers = () => {
                   </div>
                 </div>
                 <div className="form-group">
-                  <label for="address">Address</label>
+                  <label htmlFor="address">Address</label>
                   <input
                     type="text"
                     className="form-control"
@@ -214,7 +214,7 @@ const Advertisers = () => {
                 </div>
                 <div className="d-flex justify-content-between align-items-center gap-4 mb-3 mt-3">
                   <div className="form-group">
-                    <label for="city">City</label>
+                    <label htmlFor="city">City</label>
                     <input
                       type="text"
                       className="form-control"
@@ -223,7 +223,7 @@ const Advertisers = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label for="state">State</label>
+                    <label htmlFor="state">State</label>
                     <input
                       type="text"
                       className="form-control"
@@ -234,7 +234,7 @@ const Advertisers = () => {
                 </div>
                 <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                   <div className="form-group">
-                    <label for="zipcode">Zip code</label>
+                    <label htmlFor="zipcode">Zip code</label>
                     <input
                       type="text"
                       className="form-control"
@@ -244,7 +244,7 @@ const Advertisers = () => {
                   </div>
 
                   <div className="form-group">
-                    <label for="texId">Tex Id</label>
+                    <label htmlFor="texId">Tex Id</label>
                     <input
                       type="text"
                       className="form-control"
@@ -254,7 +254,7 @@ const Advertisers = () => {
                   </div>
                 </div>
                 <div className="form-group">
-                  <label for="notes">Notes</label>
+                  <label htmlFor="notes">Notes</label>
                   <textarea
                     type="text"
                     className="form-control"
