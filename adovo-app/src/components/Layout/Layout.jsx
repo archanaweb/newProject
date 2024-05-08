@@ -41,7 +41,6 @@ const Layout = () => {
       {profileImageShow && <ProfileImageUpload />}
       <SideBar />
       <Outlet />
-      <Footer />
     </>
   );
 };

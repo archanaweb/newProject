@@ -159,8 +159,8 @@ const Publishers  = () => {
                         </div>
                        
                     </div>}
-                    <div className="pt-3 text-center">
-                        <button className="p-2 px-4 border rounded bg-primary btn">Add</button>
+                    <div className="pt-3 text-left">
+                        <button className="p-2 px-4 border rounded bg-primary btn text-white">Create</button>
                         </div>
                 </form>
              </div>

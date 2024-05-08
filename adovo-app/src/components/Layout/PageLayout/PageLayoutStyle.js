@@ -92,7 +92,7 @@ export const ContentWrapper  = styled.div`
 `
 
 export const Content = styled.div`
-    min-height: 250px;
+    min-height: 100vh;
     padding: 10px 8px 10px;
     margin-right: auto;
     margin-left: auto;   

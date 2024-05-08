@@ -30,7 +30,9 @@ const GlobalStyles = createGlobalStyle`
      
     /* Handle */
     ::-webkit-scrollbar-thumb {
-      background: #a2a2a2; 
+      background: #babac0; 
+      border-radius: 16px;
+      // border: 4px solid #fff;
     }
     
     /* Handle on hover */
@@ -91,7 +93,7 @@ const GlobalStyles = createGlobalStyle`
     }
     .addModal{
       position: fixed;
-      width:40%;
+      width:50%;
       height: 100%;
       top: 0;
       right: 0;
@@ -102,6 +104,7 @@ const GlobalStyles = createGlobalStyle`
       transition: all .4s;
       padding: 10px;
       overflow-y: auto;
+      padding-left: 30px;
   }
   .addModal.openModal{
       transform: translate(0);
@@ -123,7 +126,7 @@ const GlobalStyles = createGlobalStyle`
     margin-bottom: 4px;
   }
   .addForm .form-control {
-    border-radius: 12px;
+    border-radius: 6px;
     border: 1.3px solid #a5a7a9;
     font-size: 13px;
     
@@ -136,9 +139,15 @@ const GlobalStyles = createGlobalStyle`
     font-size: 12px;
     color: #b9b9b9;
 }
-select:invalid {
-  color: red;
+  select:invalid {
+    color: red;
+  }
+  input[type=checkbox] + label {
+    cursor: pointer;
+    padding: 0.2em;
+    margin: 0
 }
+
 input[type=checkbox] + label {
   cursor: pointer;
   padding: 0.2em;
@@ -147,7 +156,31 @@ input[type=checkbox] + label {
 .redstar {
   color: red;
 }
+.search_btn {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  border: 1px solid #d2d4d9;
+  border-radius: 4px;
+  width: auto;
+  user-select: none;
+  cursor: pointer;
+  background: #fff
 
-`;
+  span{
+    font-weight: 400;
+    color: #788196;
+    font-size: 13px;
+    line-height: 15px;
+    margin-right: 5px;
+    flex: 0 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+}
+
+`
 
 export default GlobalStyles;

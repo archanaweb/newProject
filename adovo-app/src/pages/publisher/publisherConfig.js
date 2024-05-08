@@ -16,7 +16,7 @@ export const columnConfig = [
         accessor: 'companyName',
         Cell: ({ value, row }) => {
             return (<>
-                <Link className="link-text" to={`/publisher/detail/${row.values.id}`}>{`#${row.values.id} ${value}`}</Link>
+                <Link className="link-text" to={`/publisher/detail/${row.values.id}`}>{`${value}`}</Link>
             </>)
         }
     },
@@ -41,7 +41,7 @@ export const columnConfig = [
         Cell: ({ value }) => {
             const getManager = useManager();
             return (<>
-                <Link className="link-text" to={`/manager/detail/${value}`}>{`#${value} ${getManager(value)}`}</Link>
+                <Link className="link-text" to={`/manager/detail/${value}`}>{`${getManager(value)}`}</Link>
             </>)
         }
     },
@@ -54,8 +54,8 @@ export const columnConfig = [
         accessor: 'createdAt',
         Cell: ({ value }) => {
             return (<>
-                <span>{format(new Date(value), 'dd-MM-yyyy')}</span><br/>
-                <span>{format(new Date(value), 'HH:mm:ss')}</span>
+                <span>{format(new Date(value), 'dd-MM-yyyy')} || {format(new Date(value), 'HH:mm:ss')}</span>
+                <span></span>
             </>)
         }
     },

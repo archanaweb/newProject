@@ -52,7 +52,14 @@ export const MainSidebar = styled.aside`
       background: #e7ecee;
       border-radius: 5px;
     }
-    
+    li:has(> a.active) {
+      background: #e7e7e7;
+      border-radius: 4px;
+    }
+    li a.active > i:first-child {
+      color: #fff !important;
+      background: #0769f9e8;
+    }
     .sidebar-menu > li > a {
       margin-bottom: 0.2rem;
       padding: 0 0;

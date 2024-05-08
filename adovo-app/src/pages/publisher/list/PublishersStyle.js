@@ -82,8 +82,8 @@ export const PublisherList = styled.div`
     {**}
 
     .btn-link {
-        background: #fff;
-        border: 1px solid #d7dce6;
+        background: #5373d1;
+        border: none;
         color: #6e707e;
         transition: background .4s ease-in-out;
         -webkit-box-shadow: 0 0 0 0.2rem transparent;
@@ -92,7 +92,7 @@ export const PublisherList = styled.div`
         font-size: 13px;
         line-height: 20px;
         border-radius: 2px;
-        padding: 6px 8px 6px;
+        padding: 9px;
         font-weight: 500;
         text-decoration: none;
     }
@@ -114,5 +114,40 @@ export const PublisherList = styled.div`
         margin-bottom: 12px;
         line-height: 2;
     }
+    .search_btn {
+        display: flex;
+        height: 35px;
+        align-items: center;
+        border: 1px solid #d2d4d9;
+        border-radius: 4px;
+        width: auto;
+        user-select: none;
+        cursor: pointer;
+        background: #fff;
+      
+        span{
+          font-weight: 400;
+          color: #788196;
+          font-size: 13px;
+          line-height: 15px;
+          margin-right: 5px;
+          flex: 0 1 auto;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 140px;
+        }
+        i{
+            color: #4c7ec;
+            background: #f1f2f5;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+      }
 
 `

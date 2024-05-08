@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 import {
   toggleCampaignDropdownMenu,
@@ -45,11 +45,11 @@ const SideBar = () => {
     >
       <section className="sidebar">
         <ul className="sidebar-menu" data-widget="tree">
-          <li className="active">
-            <Link className="nav-link" to="/">
+          <li className="treeview">
+            <NavLink className="nav-link" to="/">
               <i className="las la-home menuIcon"></i>
               <span>Dashboard</span>
-            </Link>
+            </NavLink>
           </li>
 
           <hr className="dropdown-divider" />
@@ -59,9 +59,9 @@ const SideBar = () => {
                 campaignDropdownMenuToggled ? 'treeview menu-open' : 'treeview'
               }
             >
-              <Link
+              <NavLink
                 className="nav-link"
-                to="#"
+                to="/"
                 onClick={() => dispatch(toggleCampaignDropdownMenu())}
               >
                 <i className="lar la-comment-dots menuIcon"></i>
@@ -69,7 +69,7 @@ const SideBar = () => {
                 <span className="pull-right-container">
                   <i className="las la-angle-right"></i>
                 </span>
-              </Link>
+              </NavLink>
               <ul className="treeview-menu">
                 <li className="nav-item">
                   <Link className="nav-link" to="/campaigns/manage">
@@ -81,28 +81,23 @@ const SideBar = () => {
                     <span>Request</span>
                   </Link>
                 </li>
-                {/* <li className="nav-item">
-                                    <a href="#" className="nav-link">
-                                    <span>Creative</span>
-                                    </a>
-                                </li>                          */}
               </ul>
             </li>
           </CheckPermission>
           <CheckPermission permission={VIEW_PUBLISHER}>
             <li className="treeview">
-              <Link className="nav-link" to="/publishers">
+              <NavLink className="nav-link" to="/publishers">
                 <i className="las la-user-friends menuIcon"></i>
                 <span>Publishers</span>
-              </Link>
+              </NavLink>
             </li>
           </CheckPermission>
           <CheckPermission permission={VIEW_ADVERTISER}>
             <li className="treeview">
-              <Link className="nav-link" to="/advertisers">
+              <NavLink className="nav-link" to="/advertisers">
                 <i className="las la-user-tie menuIcon"></i>
                 <span>Advertisers</span>
-              </Link>
+              </NavLink>
             </li>
           </CheckPermission>
 
@@ -111,9 +106,9 @@ const SideBar = () => {
               reportDropdownMenuoggled ? 'treeview menu-open' : 'treeview'
             }
           >
-            <Link
+            <NavLink
               className="nav-link"
-              to="#"
+              to="/"
               onClick={() => dispatch(toggleReportDropdownMenu())}
             >
               <i className="las la-chart-pie menuIcon"></i>
@@ -121,7 +116,7 @@ const SideBar = () => {
               <span className="pull-right-container">
                 <i className="las la-angle-right"></i>
               </span>
-            </Link>
+            </NavLink>
             <ul className="treeview-menu">
               <li className="nav-item">
                 <Link className="nav-link" to="report/campaign">
@@ -144,19 +139,19 @@ const SideBar = () => {
                 </Link>
               </li>
               <li className="nav-item">
-                <a href="#" className="nav-link">
+                <Link href="#" className="nav-link">
                   <span>Goal</span>
-                </a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a href="#" className="nav-link">
+                <Link href="#" className="nav-link">
                   <span>Device Type</span>
-                </a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a href="#" className="nav-link">
+                <Link href="#" className="nav-link">
                   <span>Device OS</span>
-                </a>
+                </Link>
               </li>
             </ul>
           </li>
@@ -168,9 +163,9 @@ const SideBar = () => {
                   : 'treeview'
               }
             >
-              <Link
+              <NavLink
                 className="nav-link"
-                to="#"
+                to="/"
                 onClick={() => dispatch(toggleTransactionsDropdownMenu())}
               >
                 <i className="lar la-chart-bar menuIcon"></i>
@@ -178,7 +173,7 @@ const SideBar = () => {
                 <span className="pull-right-container">
                   <i className="las la-angle-right"></i>
                 </span>
-              </Link>
+              </NavLink>
               <ul className="treeview-menu">
                 <CheckPermission permission={VIEW_CLICKS}>
                   <li className="nav-item">
@@ -218,26 +213,26 @@ const SideBar = () => {
             </li>
           </CheckPermission>
           <li className="treeview">
-            <Link className="nav-link" to="#">
+            <NavLink className="nav-link" to="/">
               <i className="las la-wallet menuIcon"></i>
               <span>Finance</span>
-            </Link>
+            </NavLink>
           </li>
           <CheckPermission permission={VIEW_USER}>
             <li className="treeview">
-              <Link className="nav-link" to="/managers">
+              <NavLink className="nav-link" to="/managers">
                 <i className="lar la-clone menuIcon"></i>
                 <span>Managers</span>
-              </Link>
+              </NavLink>
             </li>
           </CheckPermission>
 
           <CheckPermission permission={VIEW_ROLE}>
             <li className="treeview">
-              <Link className="nav-link" to="/roles">
+              <NavLink className="nav-link" to="/roles">
                 <i className="lar la-clone menuIcon"></i>
                 <span>Roles</span>
-              </Link>
+              </NavLink>
             </li>
           </CheckPermission>
 
@@ -249,24 +244,24 @@ const SideBar = () => {
           </li>
 
           <li className="treeview">
-            <Link className="nav-link" to="/goal/list">
+            <NavLink className="nav-link" to="/goal/list">
               <i className="lar la-clone menuIcon"></i>
               <span>Global Goal</span>
-            </Link>
+            </NavLink>
           </li>
 
           <li className="treeview">
-            <a className="nav-link" href="#">
+            <NavLink className="nav-link" href="/">
               <i className="las la-cog menuIcon"></i>
               <span>Settings</span>
-            </a>
+            </NavLink>
           </li>
 
           <li className="treeview">
-            <a className="nav-link" href="#">
+            <NavLink className="nav-link" href="/">
               <i className="las la-credit-card menuIcon"></i>
               <span>Billing</span>
-            </a>
+            </NavLink>
           </li>
         </ul>
       </section>
