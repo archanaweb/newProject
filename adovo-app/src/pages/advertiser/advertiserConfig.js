@@ -31,7 +31,7 @@ export const columnConfig = [
       if (value === 'ACTIVE') {
         return (
           <p className="statusActive mb-0 text-center">
-            <i class="fa-solid fa-circle-check"></i>
+            <i className="fa-solid fa-circle-check"></i>
 
             {value}
           </p>
@@ -39,14 +39,14 @@ export const columnConfig = [
       } else if (value === 'PENDING') {
         return (
           <p className="statusPending mb-0 text-center ">
-            <i class="fa-solid fa-circle-xmark"></i>
+            <i className="fas fa-pause-circle"></i>
             {value}
           </p>
         );
       } else {
         return (
           <p className="statusInactive mb-0 text-center ">
-            <i class="fa-solid fa-circle-xmark"></i>
+            <i className="fa-solid fa-circle-xmark"></i>
 
             {value}
           </p>
