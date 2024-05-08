@@ -13,11 +13,14 @@ export const PublisherList = styled.div`
     font-size: 10px;
 }
 .statusActive {
-    background: #1b641bbd;
-    padding: 2px 6px;
+    background: #1b641b17;
+    padding: 2px 8px;
     border-radius: 12px;
-    color: #fff;
-    font-size: 10px;
+    color: #2d8e2f;
+    font-size: 11px;
+    min-width: 70px;
+    font-weight: 500;
+    text-align: center;
 }
 
     .topFilter {
@@ -82,7 +85,7 @@ export const PublisherList = styled.div`
     {**}
 
     .btn-link {
-        background: #5373d1;
+        // background: #5373d1;
         border: none;
         color: #6e707e;
         transition: background .4s ease-in-out;
@@ -149,5 +152,22 @@ export const PublisherList = styled.div`
             justify-content: center;
         }
       }
+      .searchInput input {
+        border: 1px solid #d2d4d9;
+        border-radius: 4px;
+        display: flex;
+        height: 35px;
+        padding: 0 15px 0 6px;
+        width: 180px;
+      }
+      .searchInput input::placeholder {
+        font-size: 13px;
+        font-weight: 400;
+        color: #788196;
+    }
+      .searchInput input:focus {
+        border: 1px solid #d2d4d9;
+        outline: none
+    }
 
 `

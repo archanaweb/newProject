@@ -1,4 +1,5 @@
 import { createGlobalStyle } from 'styled-components';
+import { lightTheme } from './Theme';
 
 const GlobalStyles = createGlobalStyle`
     html,
@@ -15,9 +16,12 @@ const GlobalStyles = createGlobalStyle`
       font-weight: 400;
     }
     .link-text {
-      color: #0769f9e8 !important;
+      color: #606060e8 !important;
       font-weight: bold;
-      font-size:12px
+      font-size:12px;
+      &&:hover{
+        color: #0769f9e8 !important;
+      }
     }
     ::-webkit-scrollbar {
       width: 9px;
@@ -179,6 +183,9 @@ input[type=checkbox] + label {
     text-overflow: ellipsis;
     max-width: 140px;
   }
+}
+.primary_bg {
+  background: ${props => props.theme.colors.primary}
 }
 
 `

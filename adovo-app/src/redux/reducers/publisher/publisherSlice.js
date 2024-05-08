@@ -10,9 +10,9 @@ const publisherSlice = createSlice({
         refreshTable: false,
         totalCount: 0,
         pageCount: 0,
-        statusFilterValue: '',
+        statusFilterValue: [],
         countryFilterValue: '',
-        managerFilterValue: '',  
+        managerFilterValue: [],  
         error: '',
     },
     reducers: {

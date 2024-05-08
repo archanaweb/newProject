@@ -12,6 +12,7 @@ export const SearchFilter = styled.div`
         width: 240px;
         position: absolute;
         transform: translateY(5px);
+        z-index: 9;
     }
     .searchTitle {
         display: flex;

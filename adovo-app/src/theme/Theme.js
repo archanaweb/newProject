@@ -1,7 +1,7 @@
 const theme = {
     lightTheme: {
         colors: {
-            primary: "#FFFDF9",
+            primary: "#5373d1",
             secondary: "#06B49A"
         }
     }

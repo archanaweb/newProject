@@ -73,7 +73,7 @@ export const TableWrapper = styled.div`
         color: #363636;
         vertical-align: middle;
         white-space: nowrap;
-        padding: 6px 10px;
+        padding: 12px 10px;
         border-left: 1px solid #f3f3f3;
         text-wrap: nowrap;
     }

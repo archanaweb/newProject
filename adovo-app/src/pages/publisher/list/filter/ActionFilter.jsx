@@ -48,6 +48,7 @@ const ActionFilter  = () => {
           boxShadow: state.isFocused ? '0 0 0 2px rgba(94, 159, 255, 0.3)' : 'none',
           '&:hover': {
             borderColor: '#5e9fff',
+            minHeight: '35px',
           },
           fontSize: '13px', // Custom font size
           width: '100%',
@@ -64,7 +65,7 @@ const ActionFilter  = () => {
     return (
         <div className="topFilter">
             <div className="">
-                <div className="selectAction" disabled={rowSelected}>  
+                <div className="selectAction">  
                     <CheckPermission permission={UPDATE_PUBLISHER}>
                     <Select
                         // onChange={(e) => dispatch(setStatusFilterValue({status: e.target.value}))}
