@@ -16,8 +16,10 @@ import SearchList from '../../../../components/SearchFilterDropdown/SearchList';
 
 const statusOptions = [
   { value: 'ACTIVE', label: 'Active' },
-  { value: 'INACTIVE', label: 'Inactive' },
   { value: 'PENDING', label: 'Pending' },
+  { value: 'DISABLED', label: 'Disabled' },
+  { value: 'REJECTED', label: 'Rejected' },
+  { value: 'BANNED', label: 'Banned' },
 ];
 const customStyles = {
   control: (provided, state) => ({

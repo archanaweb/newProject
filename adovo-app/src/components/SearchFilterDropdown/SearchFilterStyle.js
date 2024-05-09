@@ -72,7 +72,7 @@ export const SearchFilter = styled.div`
         justify-content: start;
         align-items: center;
         gap: 10px;
-        margin-bottom: 15px;
+        margin-bottom: 10px;
 
         p{
             font-size: 13px;

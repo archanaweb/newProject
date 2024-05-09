@@ -58,13 +58,13 @@ const Publishers  = () => {
 						<input type="email" name="email" id="email" placeholder="Enter your email" className="form-control" required />
 					</div>
                     <div className="form-group">
-						<label id="name-label" for="name">Name</label>
-						<input type="text" name="name" id="name" placeholder="Enter your name" className="form-control" required />
+						<label id="name-label" for="name">Full Name</label>
+						<input type="text" name="name" id="name" placeholder="Enter your full name" className="form-control" required />
 					</div>
                     </div>
                     <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                     <div className="form-group">
-                        <label for="status">Status</label>
+                        <label for="status">Account Status</label>
                         <select className="form-control" id="status">
                             <option value=''  className="hidden-option" hidden>Select</option>
                             <option value="active">Active</option>
@@ -72,92 +72,96 @@ const Publishers  = () => {
                         </select>
                         </div>
                         <div className="form-group">
-                            <label for="company">Company Name</label>
-                            <input type="text" className="form-control" id="company" placeholder="Enter company name" />
-                        </div>
-                    </div>
-                    <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-                        <div className="form-group">
                             <label for="country">Country</label>
                             <input type="text" className="form-control" id="country" placeholder="Enter country" />
                         </div>
-                        <div className="form-group">
-                            <label for="contact">Contact</label>
-                            <input type="text" className="form-control" id="contact" placeholder="Enter contact number" />
+                    </div>
+                    <div className="d-flex justify-content-between align-items-center gap-4 mb-3"> 
+                    <div className="form-group">
+                            <label for="company">Company Name (Optional)</label>
+                            <input type="text" className="form-control" id="company" placeholder="Company name" />
                         </div>
                     </div>
-                    <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-                        <div className="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" className="form-control" id="password" placeholder="Enter password" />
-                        </div>
-                        <div className="form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-                        <input type="password" className="form-control" id="confirmPassword" placeholder="Confirm password" />
-                        </div>
-                    </div>
-                    <div className="d-flex justify-content-start align-items-center gap-1">
+                    <div className="form-group mb-3">
+                                <label for="ReferanceId">Referance Id</label>
+                                <input type="text" className="form-control" id="ReferanceId" placeholder="" />
+                            </div>
+                   
+                    <div className="d-flex justify-content-start align-items-center gap-1 mb-2">
                         <input type="checkbox" id="advance" name="advance" value="Advance" checked={isChecked} onChange={handleCheckboxChange} />
                         <label for="fruit1">Advance</label> 
                     </div>
                    {isChecked && <div>
+                    <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                         <div className="form-group">
-                            <label for="manager">Manager</label>
+                            <label for="password">Password (Optinal)</label>
+                            <input type="password" className="form-control" id="password" placeholder="Enter password" />
+                        </div>
+                        <div className="form-group">
+                            <label for="confirmPassword">Confirm Password (Optinal)</label>
+                            <input type="password" className="form-control" id="confirmPassword" placeholder="Confirm password" />
+                        </div>
+                    </div>
+                        <div className="form-group mb-3">
+                            <label for="manager">Manager (Optinal)</label>
                             <select className="form-control" id="manager">
                                 <option value=''  className="hidden-option" hidden>Select</option>
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
                             </select>
                         </div>
                         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                             <div className="form-group">
-                                <label for="skype">Skype</label>
-                                <input type="text" className="form-control" id="skype" placeholder="" />
+                                <label for="contact">Phone (Optinal)</label>
+                                <input type="text" className="form-control" id="contact" placeholder="Phone Number" />
                             </div>
                             <div className="form-group">
-                                <label for="ReferanceId">Referance Id</label>
-                                <input type="text" className="form-control" id="ReferanceId" placeholder="" />
+                                <label for="skype">Skype (Optinal)</label>
+                                <input type="text" className="form-control" id="skype" placeholder="" />
                             </div>
                         </div>
-                        <div className="form-group">
-                                <label for="address">Address</label>
+                        <div className="form-group mb-3">
+                                <label for="address">Address (Optinal)</label>
                                 <input type="text" className="form-control" id="address" placeholder="Your Address" />
                         </div>
                         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                             <div className="form-group">
-                                <label for="city">City</label>
+                                <label for="city">City (Optinal)</label>
                                 <input type="text" className="form-control" id="city" placeholder="" />
                             </div>
                             <div className="form-group">
-                                <label for="state">State</label>
+                                <label for="state">State (Optinal)</label>
                                 <input type="text" className="form-control" id="state" placeholder="" />
                             </div>
                         </div>
                         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                             <div className="form-group">
-                                <label for="zipcode">Zip code</label>
+                                <label for="zipcode">Zip code (Optinal)</label>
                                 <input type="text" className="form-control" id="zipcode" placeholder="" />
                             </div>
                             <div className="form-group">
-                                <label for="tags">Tags</label>
+                                <label for="tags">Tags (Optinal)</label>
                                 <input type="text" className="form-control" id="tags" placeholder="" />
                             </div>
                         </div>
                         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
                             <div className="form-group">
-                                <label for="username">User name</label>
+                                <label for="username">Username (Optinal)</label>
                                 <input type="text" className="form-control" id="username" placeholder="" />
                             </div>
                             <div className="form-group">
-                                <label for="texId">Tex Id</label>
+                                <label for="texId">Tax Id (Optinal)</label>
                                 <input type="text" className="form-control" id="texId" placeholder="" />
                             </div>
                         </div>
                         <div className="form-group">
-                                <label for="notes">Notes</label>
+                                <label for="notes">Notes (Optinal)</label>
                                 <textarea type="text" className="form-control" id="notes" placeholder="" />
+                                <p><small>The content will not be displayed to publisher</small></p>
                         </div>
-                       
+                        <hr />
+                       <div className="d-flex justify-content-start align-items-center gap-1 mb-2">
+                        <input type="checkbox" id="notify" name="notify" />
+                        <label for="notify">Notify this user by email</label> 
+                    </div>
                     </div>}
                     <div className="pt-3 text-left">
                         <button className="p-2 px-4 border rounded bg-primary btn text-white">Create</button>

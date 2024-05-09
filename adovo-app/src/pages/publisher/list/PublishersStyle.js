@@ -6,21 +6,26 @@ export const PublisherList = styled.div`
     box-shadow: 0px 2px 12px #c4c4c44a;
 }
 .statusInactive {
-    background: #ff000099;
-    padding: 2px 6px;
-    border-radius: 12px;
-    color: #fff;
+    bbackground: #fafafa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #fa8c16;
     font-size: 10px;
-}
-.statusActive {
-    background: #1b641b17;
-    padding: 2px 8px;
-    border-radius: 12px;
-    color: #2d8e2f;
-    font-size: 11px;
     min-width: 70px;
     font-weight: 500;
     text-align: center;
+    border: 1px solid #ffd591;
+}
+.statusActive {
+    background: #fafafa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #52c41a;
+    font-size: 10px;
+    min-width: 70px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid #b7eb8f;
 }
 
     .topFilter {

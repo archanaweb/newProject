@@ -12,7 +12,11 @@ export const columnConfig = [
     accessor: 'id',
   },
   {
-    Header: 'Publisher',
+    Header: 'ID',
+    accessor: 'ID',
+  },
+  {
+    Header: 'Company',
     accessor: 'companyName',
     Cell: ({ value, row }) => {
       return (
@@ -24,6 +28,11 @@ export const columnConfig = [
         </>
       );
     },
+  },
+  
+  {
+    Header: 'Email id',
+    accessor: 'email',
   },
   {
     Header: 'Status',
@@ -43,10 +52,6 @@ export const columnConfig = [
     },
   },
   {
-    Header: 'Email id',
-    accessor: 'email',
-  },
-  {
     Header: 'Manager',
     accessor: 'managerId',
     Cell: ({ value }) => {
@@ -61,12 +66,9 @@ export const columnConfig = [
       );
     },
   },
+ 
   {
-    Header: 'Country',
-    accessor: 'country',
-  },
-  {
-    Header: 'Registered',
+    Header: 'Created',
     accessor: 'createdAt',
     Cell: ({ value }) => {
       return (
@@ -81,9 +83,13 @@ export const columnConfig = [
     },
   },
   {
-    Header: 'IP Address',
-    accessor: 'ipAddress',
+    Header: 'Country',
+    accessor: 'country',
   },
+//   {
+//     Header: 'IP Address',
+//     accessor: 'ipAddress',
+//   },
   {
     Header: 'Last Login',
     accessor: 'lastLogin',
