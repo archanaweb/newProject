@@ -51,14 +51,16 @@ export const TableWrapper = styled.div`
     
     .table tr th{
         font-size: 12px;
-        color: #f8f8f8;
-        background: #5373d1;   
+        // color: #f8f8f8;
+        color: #343434;
+        // background: #5373d1;   
+        background: #fbfbfb;   
         padding: 12px 10px;
         border-left: 1px solid #f3f3f3;
         text-wrap: nowrap;
     }
     
-    .table tr:nth-child(even){
+    .table tr:nth-child(odd){
         background: #f3f3f3;
         color: #363636;
     }

@@ -1,0 +1,160 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { Formik, Form } from 'formik';
+import { useNavigate, useParams } from 'react-router-dom';
+import axios from '../../../services/axios';
+import { BASE_SERVER_URL } from '../../../constants/constants';
+import { notifySuccess, notifyError } from '../../../services/notification';
+import { showLoader, hideLoader } from '../../../redux/reducers/ui/loaderSlice';
+import PageLayout from '../../../components/Layout/PageLayout/PageLayout';
+import { FormWrapper, WizardFormWrapper } from './CreateCampaignStyle';
+
+import {
+  campaignInitialValues,
+  validationSchemaAdd,
+  validationSchemaEdit,
+} from '../campaignConfig';
+
+import BasicDetail from './partial/BasicDetail';
+import Tracking from './partial/Tracking';
+import RevenuePayout from './partial/RevenuePayout';
+
+const CreateWizardCampaign = () => {
+const [step, setStep] = useState(1);
+
+  const { id } = useParams();
+  const [pending, setPending] = useState(false);
+  const [initialValues, setInitialValues] = useState(campaignInitialValues);
+  const navigate = useNavigate();
+  const formikRef = useRef(null);
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    async function fetchCampaign() {
+      if (id) {
+        try {
+          dispatch(showLoader());
+          const response = await axios.get(
+            `${BASE_SERVER_URL}/campaigns/${id}`
+          );
+          setInitialValues({ ...response.data });
+          dispatch(hideLoader());
+        } catch (error) {
+          dispatch(hideLoader());
+          notifyError('Error while fetching campaign details');
+        }
+      }
+    }
+    fetchCampaign();
+  }, [id, dispatch]);
+
+  const onSubmit = async (values) => {
+    setPending(true);
+    dispatch(showLoader());
+    const baseUrl = `${BASE_SERVER_URL}/campaigns`;
+    const url = id ? `${baseUrl}/${id}` : `${baseUrl}`;
+    const method = id ? 'put' : 'post';
+    const message = id ? 'Basic detail updated' : 'created';
+    const kind = id
+      ? 'traklead.CampaignBasicDetailUpdate'
+      : 'traklead.CampaignBasicDetail';
+    axios({
+      method: method,
+      url: url,
+      data: {
+        kind: kind,
+        ...values,
+      },
+    })
+      .then((response) => {
+        setPending(false);
+        dispatch(hideLoader());
+        notifySuccess(`Campaign ${message} successfully`);
+        setTimeout(() => {
+          navigate('/campaigns/manage');
+        }, 100);
+      })
+      .catch((error) => {
+        setPending(false);
+        dispatch(hideLoader());
+        notifyError(`Error while ${message} campaign!`);
+      });
+  };
+
+  const nextStep = () => {
+    setStep(step + 1);
+  };
+
+  const prevStep = () => {
+    setStep(step - 1);
+  };
+
+  return (
+    <Formik
+      innerRef={formikRef}
+      enableReinitialize={true}
+      initialValues={initialValues}
+      validationSchema={id ? validationSchemaEdit : validationSchemaAdd}
+      onSubmit={onSubmit}
+    >
+      {({ values, setFieldValue, errors, setFieldTouched, touched }) => {
+        return (
+          <PageLayout>
+            <WizardFormWrapper className="form-wrapper">
+              <div className="header bg-white py-2 rounded">
+                <div className="container-fluid px-1">
+                  <div className="row">
+                    <div className="col-md-8 right-container">
+                      <div className="">
+                        <Form className='addForm'>
+                         { step === 1 && <> <BasicDetail
+                            values={values}
+                            setFieldValue={setFieldValue}
+                            errors={errors}
+                            setFieldTouched={setFieldTouched}
+                            touched={touched}
+                          />
+                          <div className='pt-3 text-end'>
+                           <button type="button" onClick={nextStep} className='p-2 px-4 border rounded bg-primary btn text-white'>Next</button>
+                           </div>
+                           </>}
+                        </Form>
+                      </div>
+                    </div>
+                    <div className='col-md-4'>
+                        <div className='stepsWrap p-3 primary_bg'>
+                            <div className='d-flex flex-column align-items-center text-white stepItem active mb-2'>
+                                <i class="fa-regular fa-user"></i> 
+                                <span>1. Basic Information</span>
+                                <div className='stepProgress'></div>
+                            </div>
+                            <div className='d-flex flex-column align-items-center text-white stepItem mb-2'>
+                                <i class="fa-regular fa-user"></i> 
+                                <span>2. Revenue, Payout & Goals</span>
+                                <div className='stepProgress'></div>
+                            </div>
+                            <div className='d-flex flex-column align-items-center text-white stepItem mb-2'>
+                                <i class="fa-regular fa-user"></i> 
+                                <span>3. Advanced Settings</span>
+                                <div className='stepProgress'></div>
+                            </div>
+                            <div className='d-flex flex-column align-items-center text-white stepItem mb-2'>
+                                <i class="fa-regular fa-user"></i> 
+                                <span>4. Targeting</span>
+                                <div className='stepProgress'></div>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </WizardFormWrapper>
+          </PageLayout>
+        );
+      }}
+    </Formik>
+  );
+};
+
+export default CreateWizardCampaign;

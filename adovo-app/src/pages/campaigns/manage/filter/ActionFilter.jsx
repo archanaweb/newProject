@@ -61,7 +61,7 @@ const ActionFilter  = () => {
             <div className="row align-items-center m-0">
                 <div className="col-lg-12 p-0">  
                     <CheckPermission permission={CREATE_CAMPAIGN}>
-                        <Link to='/campaign/add' className="btnaddPublisher btn-link mr-2">
+                        <Link to='/wizardCampaign/add' className="btnaddPublisher btn-link mr-2">
                             <i className="las la-plus font-size-10"></i> Add Offer
                         </Link>
                     </CheckPermission>

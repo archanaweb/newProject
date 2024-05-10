@@ -72,7 +72,8 @@ const TopFilter = ({ openModal, setOpenModal }) => {
   }, []);
 
   return (
-    <div className="topFilter pt-3">
+    <div className="topFilter pt-2 pb-2">
+      <ActionFilter />
       {/* <div className="row align-items-center m-0">
                 <div className="col-lg-12">
                     <div className="d-flex align-items-center justify-content-end">
@@ -114,16 +115,15 @@ const TopFilter = ({ openModal, setOpenModal }) => {
             </div>    */}
       <div className="row">
         <div className="col-lg-5">
-          <div className="px-2 d-flex justify-content-start align-items-center gap-2">
+          <div className="d-flex justify-content-start align-items-center gap-2">
             <CheckPermission permission={CREATE_PUBLISHER}>
               <button
                 className="btnaddPublisher btn-link rounded text-white primary_bg"
                 onClick={() => setOpenModal(true)}
               >
-                <i className="fa-solid fa-user-plus"></i> Add Publisher
+                <i className="fa-solid fa-user-plus"></i> Add New
               </button>
             </CheckPermission>
-            <ActionFilter />
           </div>
         </div>
         <div className="col-lg-7">

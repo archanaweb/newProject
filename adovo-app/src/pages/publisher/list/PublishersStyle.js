@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const PublisherList = styled.div`
 .list_box {
     border: none;
-    box-shadow: 0px 2px 12px #c4c4c44a;
+    // box-shadow: 0px 2px 12px #c4c4c44a;
 }
 .statusInactive {
     bbackground: #fafafa;
@@ -173,6 +173,27 @@ export const PublisherList = styled.div`
       .searchInput input:focus {
         border: 1px solid #d2d4d9;
         outline: none
+    }
+    .selectAction{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 11px;
+        background: #39495C;
+        transition: all .3s;
+        transform-origin: top;
+         p{
+            font-size: 13px
+         }
+    }
+    .actionOption {
+        font-size: 13px;
+        font-weight: bold;
+        cursor:pointer
+    }
+    .actionOption i {
+        opacity: .7;
     }
 
 `

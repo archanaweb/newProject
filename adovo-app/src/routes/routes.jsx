@@ -49,6 +49,7 @@ import Conversions from '../pages/transations/conversions/conversions';
 import AdvertiserSentLogs from '../pages/transations/advertiser-sent-log/advertiser-sent-logs';
 import PublisherPostbackLogs from '../pages/transations/publisher-postback-log/publisher-postback-logs';
 import ScrollToTop from './ScrollToTop';
+import CreateWizardCampaign from '../pages/campaigns/wizardForm/CreateWizard';
 
 export default function TrakleadRoutes() {
   return (
@@ -58,10 +59,10 @@ export default function TrakleadRoutes() {
         <Route path="/" element={<PrivateRoute />}>
           <Route path="/" element={<Layout />}>
             <Route index element={<Dashboard />} />
-
             <Route path="campaigns/manage/" element={<ManageCampaign />} />
             <Route path="campaign/detail/:id" element={<CampaignDetail />} />
             <Route path="campaign/add/" element={<CreateCampaign />} />
+            <Route path="wizardCampaign/add/" element={<CreateWizardCampaign />} />
             <Route path="campaign/add/:id" element={<CreateCampaign />} />
             <Route path="campaigns/request/" element={<RequestCampaign />} />
 
