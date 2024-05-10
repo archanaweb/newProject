@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 
 import countries from '../../../../services/country';
@@ -11,8 +11,20 @@ import { CREATE_ADVERTISER } from '../../../../constants/permission';
 import CheckPermission from '../../../../components/UI/CheckPermission';
 import { Link } from 'react-router-dom';
 import ActionFilter from './ActionFilter';
+import SearchList from '../../../../components/SearchFilterDropdown/SearchList';
+
+const statusOptions = [
+  { value: 'ACTIVE', label: 'Active' },
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'DISABLED', label: 'Disabled' },
+  { value: 'REJECTED', label: 'Rejected' },
+  { value: 'BANNED', label: 'Banned' },
+];
 
 const TopFilter = ({ openModal, setOpenModal }) => {
+  const dropdownRef = useRef(null);
+  const [showSearchBox, setShowSearchBox] = useState(false);
+  const [showStatusBox, setShowStatusBox] = useState(false);
   const statusFilterValue = useSelector(
     (state) => state.advertiser.statusFilterValue
   );
@@ -27,13 +39,24 @@ const TopFilter = ({ openModal, setOpenModal }) => {
   );
   const dispatch = useDispatch();
   const users = useSelector((state) => state.userDetail.dropdownUsers);
+  const handleOutsideClick = (e) => {
+    console.log('click outside');
+    if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+      console.log('click again outside');
+      setShowSearchBox(false);
+      setShowStatusBox(false);
+    }
+  };
   useEffect(() => {
-    console.log('openModal', openModal);
-  }, [openModal]);
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, []);
 
   return (
     <div className="topFilter pt-3">
-      <div className="row align-items-center m-0">
+      {/* <div className="row align-items-center m-0">
         <div className="col-lg-12 ">
           <div className="row align-items-center justify-content-end">
             <div className="col-md-4 p-0">
@@ -42,10 +65,6 @@ const TopFilter = ({ openModal, setOpenModal }) => {
             <div className="col-md-8">
               <div className="d-flex align-items-center justify-content-end gap-2">
                 <CheckPermission permission={CREATE_ADVERTISER}>
-                  {/* <Link to="/publisher/add/" className="btnaddPublisher btn-link col-lg-3 rounded">
-                                <i className="fa-solid fa-user-plus"></i> Add Publisher
-                                </Link> */}
-
                   <button
                     className="btnaddPublisher btn-link col-lg-3 rounded"
                     onClick={() => setOpenModal(true)}
@@ -103,12 +122,75 @@ const TopFilter = ({ openModal, setOpenModal }) => {
             </div>
           </div>
         </div>
-        {/* <div className="col-lg-3 col-sm-12 text-right p-0">
-                    <form method="get" className="ClickForm" action="#">
-                        <input type="search" name="OfferStr" placeholder="Search Company Email or Id"/>
-                        <button type="submit"><i className="las la-search"></i></button>
-                    </form>
-                </div> */}
+      </div> */}
+
+<div className="row">
+        <div className="col-lg-5">
+          <div className="px-2 d-flex justify-content-start align-items-center gap-2">
+            <CheckPermission permission={CREATE_ADVERTISER}>
+              <button
+                className="btnaddPublisher btn-link rounded text-white primary_bg"
+                onClick={() => setOpenModal(true)}
+              >
+                <i className="fa-solid fa-user-plus"></i> Add Publisher
+              </button>
+            </CheckPermission>
+            <ActionFilter />
+          </div>
+        </div>
+        <div className="col-lg-7">
+          <div className="d-flex justify-content-end align-items-center gap-2 px-2">
+            <div className="managerSearch relative">
+              <button className="search_btn">
+                {' '}
+                <span>Import </span>
+                <i className="fa-solid fa-turn-down"></i>
+              </button>
+              {/* {showSearchBox && <div  ref={dropdownRef}><SearchList title='Manager' options={users} dynamicValue={true}/></div>} */}
+            </div>
+            <div className="managerSearch relative">
+              <button
+                onClick={() => setShowSearchBox(!showSearchBox)}
+                className="search_btn"
+              >
+                {' '}
+                <span>Manager All </span>
+                <i className="fa-regular fa-user"></i>
+              </button>
+              {showSearchBox && (
+                <div ref={dropdownRef}>
+                  <SearchList
+                    title="Manager"
+                    options={users}
+                    dynamicValue={true}
+                  />
+                </div>
+              )}
+            </div>
+            <div className="managerSearch relative">
+              <button
+                onClick={() => setShowStatusBox(!showStatusBox)}
+                className="search_btn"
+              >
+                {' '}
+                <span>All Status </span>
+                <i className="fa-regular fa-user"></i>
+              </button>
+              {showStatusBox && (
+                <div ref={dropdownRef}>
+                  <SearchList
+                    title="Status"
+                    options={statusOptions}
+                    dynamicValue={false}
+                  />
+                </div>
+              )}
+            </div>
+            <div className="searchInput">
+              <input type="text" placeholder="Search..." />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

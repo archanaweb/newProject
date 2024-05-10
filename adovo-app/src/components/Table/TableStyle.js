@@ -128,7 +128,7 @@ export const TablePaginate = styled.div`
     }
 
     button{
-        padding: 5px 8px;
+        padding: 5px 5px;
         color: #2e4887;
         font-size: 12px;
         position: relative;
@@ -137,7 +137,7 @@ export const TablePaginate = styled.div`
         background-color: #fff;
         border: 1px solid #dee2e6;
         height: 28px;
-        width: 40px;
+        width: 32px;
         border-radius: 4px;
     }
     button:hover {
@@ -156,7 +156,7 @@ export const TablePaginate = styled.div`
         background-color: #5373d1;
         border: 1px solid #dee2e6;
         height: 28px;
-        min-width: 40px;
+        min-width: 30px;
         display: inline-block;
         border-radius: 5px;
     }
@@ -167,7 +167,7 @@ export const TablePaginate = styled.div`
     }
 
     .goToPage input{
-        width: 100px;
+        width: 40px;
         padding: 5px 8px;
         color: #2e4887;
         font-size: 12px;

@@ -187,6 +187,16 @@ input[type=checkbox] + label {
 .primary_bg {
   background: ${props => props.theme.colors.primary}
 }
+.error {
+  position: absolute;
+  color: red;
+  font-size: 11px;
+  bottom: -18px;
+  left: 5px;
+}
+.form-group {
+  position: relative;
+}
 
 `
 

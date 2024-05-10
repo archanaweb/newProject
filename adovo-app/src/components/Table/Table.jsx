@@ -180,7 +180,6 @@ const Table = ({
                 const page = e.target.value ? Number(e.target.value) - 1 : 0;
                 gotoPage(page);
               }}
-              style={{ width: '70px' }}
             />
           </span>{' '}
           <select

@@ -13,6 +13,13 @@ import {
   showLoader,
   hideLoader,
 } from '../../../../redux/reducers/ui/loaderSlice';
+import Select from 'react-select';
+
+const options = [
+  { value: 'ACTIVE', label: 'Active' },
+  { value: 'INACTIVE', label: 'Inactive' },
+  { value: 'PENDING', label: 'Pending' },
+];
 
 const ActionFilter = () => {
   const selectedAdvertiserIds = useSelector(
@@ -48,11 +55,37 @@ const ActionFilter = () => {
       !(selectedAdvertiserIds && selectedAdvertiserIds.length > 0)
     );
   }, [selectedAdvertiserIds]);
+  const customStyles = {
+    control: (provided, state) => ({
+      ...provided,
+    //   border: state.isFocused ? '2px solid #5e9fff' : '1px solid #ccc',
+      boxShadow: state.isFocused ? '0 0 0 2px rgba(94, 159, 255, 0.3)' : 'none',
+      '&:hover': {
+        borderColor: '#5e9fff',
+        minHeight: '35px',
+      },
+      fontSize: '13px', // Custom font size
+      width: '100%',
+    }),
+    menu: (provided, state) => ({
+        ...provided,
+        width: '200px',
+        fontSize: '13px',
+        right: 0, // Custom width for the dropdown menu
+      }),
+    // You can customize other parts of the component similarly
+  };
 
   return (
-    <div className="selectAction" disabled={rowSelected}>
+    <div className="selectAction">
       <CheckPermission permission={UPDATE_ADVERTISER}>
-        <button className="btnBulk" onClick={() => updateStatus('ACTIVE')}>
+      <Select
+                        onChange={(e) => updateStatus(e.target.value)}
+                        options={options}
+                        placeholder="Action"
+                        styles={customStyles}
+                    />
+        {/* <button className="btnBulk" onClick={() => updateStatus('ACTIVE')}>
           <i className="las la-check-circle mr-1"></i>Active
         </button>
         <button className="btnBulk" onClick={() => updateStatus('INACTIVE')}>
@@ -60,7 +93,7 @@ const ActionFilter = () => {
         </button>
         <button className="btnBulk" onClick={() => updateStatus('PENDING')}>
           <i className="las la-pause-circle mr-1"></i>Pending
-        </button>
+        </button> */}
       </CheckPermission>
     </div>
 

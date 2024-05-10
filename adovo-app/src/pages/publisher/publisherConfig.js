@@ -190,6 +190,7 @@ export const personalDetailInitialValues = {
   managerId: '',
   status: '',
   street: '',
+  address: '',
   city: '',
   country: '',
   zipcode: '',

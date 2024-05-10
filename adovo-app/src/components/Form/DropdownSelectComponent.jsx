@@ -5,7 +5,9 @@ import styled from "styled-components";
 
 const SelectWrapper = styled.div`
     .multiSelect__control{
-        border-radius: 2px;
+        border-radius: 6px;
+        border: 1.3px solid #a5a7a9;
+        font-size: 13px;
         cursor: pointer;
 
         .multiSelect__single-value{

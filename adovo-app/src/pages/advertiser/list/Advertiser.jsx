@@ -63,7 +63,6 @@ const Advertisers = () => {
                 <label id="email" htmlFor="email">
                   Email<span className="redstar">*</span>
                 </label>
-
                 <input
                   type="email"
                   name="email"
