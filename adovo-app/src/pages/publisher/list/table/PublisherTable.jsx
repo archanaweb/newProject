@@ -55,7 +55,7 @@ const PublisherTable  = () => {
                 loading={loading}
                 totalCount={totalCount}
                 pageCount={pageCount}
-                hiddenColumns={['id']}
+                hiddenColumns={[]}
             />
         </>
     );

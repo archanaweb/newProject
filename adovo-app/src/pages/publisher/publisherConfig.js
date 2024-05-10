@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import CheckPermission from '../../components/UI/CheckPermission';
 import { UPDATE_PUBLISHER } from '../../constants/permission';
 import useManager from '../../hooks/useManager';
+import useCountry from '../../hooks/useCountry';
 
 export const columnConfig = [
   {
@@ -12,12 +13,8 @@ export const columnConfig = [
     accessor: 'id',
   },
   {
-    Header: 'ID',
-    accessor: 'ID',
-  },
-  {
     Header: 'Company',
-    accessor: 'companyName',
+    accessor: 'name',
     Cell: ({ value, row }) => {
       return (
         <>
@@ -29,7 +26,6 @@ export const columnConfig = [
       );
     },
   },
-  
   {
     Header: 'Email id',
     accessor: 'email',
@@ -85,11 +81,15 @@ export const columnConfig = [
   {
     Header: 'Country',
     accessor: 'country',
+    Cell: ({ value }) => {
+      const getCountry = useCountry();
+      return (
+        <>
+          {`${getCountry(value)}`}
+        </>
+      );
+    },
   },
-//   {
-//     Header: 'IP Address',
-//     accessor: 'ipAddress',
-//   },
   {
     Header: 'Last Login',
     accessor: 'lastLogin',
@@ -182,20 +182,26 @@ export const columnConfig = [
 ];
 
 export const personalDetailInitialValues = {
-  email: '',
-  companyName: '',
-  contactPerson: '',
-  password: '',
-  confirmPassword: '',
-  managerId: '',
-  status: '',
-  street: '',
-  address: '',
-  city: '',
-  country: '',
-  zipcode: '',
-  tel: '',
-  skype: '',
+  email : '',
+  name : '',
+  status : '',
+  country : '',
+  companyName : '',
+  referenceId : '',
+  password : '',
+  confirmPassword : '',
+  managerId: 0,
+  phone : '',
+  skype : '',
+  address : '',
+  city : '',
+  state : '',
+  zipcode : '',
+  tags : '',
+  username : '',
+  taxId : '',
+  notes : '',
+  notifyByEmail : false,
 };
 
 export const postbackInitialValues = {
