@@ -16,9 +16,9 @@ const TopBar = () => {
                         <PushMenu />
                         <SiteLogo />
                     </ul>
-                    <ShortcutLink />
-                    <AlertNotification />
-                    <UserNav />
+                    {/* <ShortcutLink /> */}
+                    {/* <AlertNotification /> */}
+                    {/* <UserNav /> */}
                 </TopNav>
             </MainHeader>
         </>
