@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import CheckPermission from '../../components/UI/CheckPermission';
 import { UPDATE_ADVERTISER } from '../../constants/permission';
 import useManager from '../../hooks/useManager';
+import useCountry from '../../hooks/useCountry';
 
 export const columnConfig = [
   {
@@ -29,13 +30,7 @@ export const columnConfig = [
     accessor: 'status',
     Cell: ({ value }) => {
       if (value === 'ACTIVE') {
-        return (
-          <p className="statusActive mb-0 text-center">
-            <i className="fa-solid fa-circle-check"></i>
-
-            {value}
-          </p>
-        );
+        return <p className="statusActive mb-0 text-center">{value}</p>;
       } else if (value === 'PENDING') {
         return (
           <p className="statusPending mb-0 text-center ">
@@ -76,16 +71,22 @@ export const columnConfig = [
   {
     Header: 'Country',
     accessor: 'country',
+    Cell: ({ value }) => {
+      const getCountry = useCountry();
+      return <>{`${getCountry(value)}`}</>;
+    },
   },
+  ,
   {
     Header: 'Registered',
     accessor: 'createdAt',
     Cell: ({ value }) => {
       return (
         <>
-          <span>{format(new Date(value), 'dd-MM-yyyy')}</span>
-          <br />
-          <span>{format(new Date(value), 'HH:mm:ss')}</span>
+          <span>
+            {format(new Date(value), 'dd-MM-yyyy')} || {''}
+            {format(new Date(value), 'HH:mm:ss')}
+          </span>
         </>
       );
     },

@@ -124,7 +124,7 @@ const TopFilter = ({ openModal, setOpenModal }) => {
         </div>
       </div> */}
 
-<div className="row">
+      <div className="row">
         <div className="col-lg-5">
           <div className="px-2 d-flex justify-content-start align-items-center gap-2">
             <CheckPermission permission={CREATE_ADVERTISER}>
@@ -132,7 +132,7 @@ const TopFilter = ({ openModal, setOpenModal }) => {
                 className="btnaddPublisher btn-link rounded text-white primary_bg"
                 onClick={() => setOpenModal(true)}
               >
-                <i className="fa-solid fa-user-plus"></i> Add Publisher
+                <i className="fa-solid fa-user-plus"></i> Add New
               </button>
             </CheckPermission>
             <ActionFilter />

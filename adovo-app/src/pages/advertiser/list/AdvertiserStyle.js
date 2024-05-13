@@ -7,37 +7,37 @@ export const AdvertiserList = styled.div`
     box-shadow: 0px 2px 12px #c4c4c44a;
 }
 .statusInactive {
-    background: #ff000099;
-    padding: 2px 6px;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 11px;
-    width:80px;
-    font-weight: bold;
+    bbackground: #fafafa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #fa8c16;
+    font-size: 10px;
+    min-width: 70px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid #ffd591;
 }
 .statusActive {
-    background: #1b641bbd;
-    padding: 2px 6px;
-    border-radius: 6px;
-    color: #fff;
+    background: #fafafa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #52c41a;
     font-size: 10px;
-    width:80px;
-    font-weight: bold;
-    
+    min-width: 70px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid #b7eb8f;
 }
-.btnImport {
-    width:80px
-}
-
-.statusPending {
-    background: #FBB117;
-    padding: 2px 6px;
-    border-radius: 6px;
-    color: #fff;
+.statusPending{
+    background: #fafafa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #52c41a;
     font-size: 10px;
-    width:80px;
-    font-weight: bold;
-    
+    min-width: 70px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid #FFFF00;
 }
 
     .topFilter {
@@ -102,6 +102,7 @@ export const AdvertiserList = styled.div`
     {**}
 
     .btn-link {
+        // background: #5373d1;
         border: none;
         color: #6e707e;
         transition: background .4s ease-in-out;
@@ -133,7 +134,6 @@ export const AdvertiserList = styled.div`
         margin-bottom: 12px;
         line-height: 2;
     }
-
     .search_btn {
         display: flex;
         height: 35px;
@@ -186,5 +186,4 @@ export const AdvertiserList = styled.div`
         border: 1px solid #d2d4d9;
         outline: none
     }
-
 `;
