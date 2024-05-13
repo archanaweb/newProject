@@ -13,7 +13,7 @@ import { showModal } from '../../../../redux/reducers/ui/modalSlice';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
-import { StatusOptions, PrivacyOptions } from '../../campaignConfig';
+import { StatusOptions, PrivacyOptions, VisibilityOptions } from '../../campaignConfig';
 import TextError from '../../../../components/Form/TextError';
 
 const BasicDetail = ({
@@ -36,6 +36,7 @@ const BasicDetail = ({
   };
 
   const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [editor, setEditor] = useState('desc');
   const [showVerticalModal, setShowVerticalModal] = useState(false);
   const advertisers = useSelector(
     (state) => state.advertiser.dropdownAdvertisers
@@ -52,7 +53,7 @@ const BasicDetail = ({
         <div className="form-group">
           <label>Offer icon</label>
         <label className="fancy fileUpload">
-        <i className="fa-solid fa-cloud-arrow-up"></i>
+        {/* <i className="fa-solid fa-cloud-arrow-up"></i> */}
           <span>Upload offer image</span>
             <Field type="file" name="image" id="image" className="form-control" required />
           </label>
@@ -87,6 +88,14 @@ const BasicDetail = ({
         </div>
         </div>
 
+        <div className="form-group">
+        <label className="fancy">
+            External Offer Id<span className="redstar">*</span>
+            </label>
+            <Field type="text" className="form-control" name="externalOfferId" required />
+            <ErrorMessage name="name" component={TextError} />
+          </div>
+
         <div className="col-md-12 mb-2">
           <label className="fancy">Category</label>
 
@@ -116,10 +125,67 @@ const BasicDetail = ({
           </div>
         </div>
       
-        <div className="col-md-12 mb-2">
-          <label className="fancy">Description (Optional)</label>
+        <div className="col-md-12 mb-2 mt-2">
+          <label className="fancy tab">
+              <span onClick={()=> setEditor('desc')} className={editor === 'desc' ? 'editorActive' : ''}>Description</span>
+              <span onClick={()=> setEditor('privateNote')} className={editor === 'privateNote' ? 'editorActive' : ''}>Private Note</span>
+              <span onClick={()=> setEditor('offerTerms')} className={editor === 'offerTerms' ? 'editorActive' : ''}>Offer Terms</span>
+              <span onClick={()=> setEditor('kpi')} className={editor === 'kpi' ? 'editorActive' : ''}>Kpi</span>
+          </label>
           {/* <Field name="description" as="textarea" className="form-control" /> */}
-          <CKEditor
+                {editor === 'desc' && <CKEditor
+                            editor={ ClassicEditor }
+                            data="<p>Hello from CKEditor&nbsp;5!</p>"
+                            onReady={ editor => {
+                                // You can store the "editor" and use when it is needed.
+                                console.log( 'Editor is ready to use!', editor );
+                            } }
+                            onChange={ ( event ) => {
+                                console.log( event );
+                            } }
+                            onBlur={ ( event, editor ) => {
+                                console.log( 'Blur.', editor );
+                            } }
+                            onFocus={ ( event, editor ) => {
+                                console.log( 'Focus.', editor );
+                            } }
+                        />}
+                {editor === 'privateNote' && <CKEditor
+                            editor={ ClassicEditor }
+                            data="<p>Hello from CKEditor&nbsp;5!</p>"
+                            onReady={ editor => {
+                                // You can store the "editor" and use when it is needed.
+                                console.log( 'Editor is ready to use!', editor );
+                            } }
+                            onChange={ ( event ) => {
+                                console.log( event );
+                            } }
+                            onBlur={ ( event, editor ) => {
+                                console.log( 'Blur.', editor );
+                            } }
+                            onFocus={ ( event, editor ) => {
+                                console.log( 'Focus.', editor );
+                            } }
+                        />}
+                {editor === 'offerTerms' && <CKEditor
+                            editor={ ClassicEditor }
+                            data="<p>Hello from CKEditor&nbsp;5!</p>"
+                            onReady={ editor => {
+                                // You can store the "editor" and use when it is needed.
+                                console.log( 'Editor is ready to use!', editor );
+                            } }
+                            onChange={ ( event ) => {
+                                console.log( event );
+                            } }
+                            onBlur={ ( event, editor ) => {
+                                console.log( 'Blur.', editor );
+                            } }
+                            onFocus={ ( event, editor ) => {
+                                console.log( 'Focus.', editor );
+                            } }
+                        />}
+
+                {editor === 'kpi' &&  <CKEditor
                     editor={ ClassicEditor }
                     data="<p>Hello from CKEditor&nbsp;5!</p>"
                     onReady={ editor => {
@@ -135,20 +201,11 @@ const BasicDetail = ({
                     onFocus={ ( event, editor ) => {
                         console.log( 'Focus.', editor );
                     } }
-                />
-          <p className="m-0 help">
-            You can enter the offer description provided by the advertiser
-          </p>
+                />}
         </div>
 
-        <div className="col-md-12 mb-2">
+        {/* <div className="col-md-12 mb-2">
           <label className="fancy">KPI Description (Optional)</label>
-          {/* <Field
-            name="kpiDescription"
-            as="textarea"
-            className="form-control"
-            helper-text=""
-          /> */}
           <CKEditor
                     editor={ ClassicEditor }
                     data="<p>Hello from CKEditor&nbsp;5!</p>"
@@ -169,8 +226,8 @@ const BasicDetail = ({
           <p className="m-0 help">
             You can enter the KPI provided by the advertiser
           </p>
-        </div>
-        {/* <div className="col-md-12 mb-2">
+        </div> */}
+        <div className="col-md-12 mb-2">
           <label className="fancy d-block">Traffic sources</label>
           <Checkbox
             label="Web sites"
@@ -228,7 +285,26 @@ const BasicDetail = ({
             value="Google Ads"
           />
           <Checkbox label="SMSs" name="trafficSourceList" value="SMS" />
-        </div> */}
+        </div>
+        <div className="col-md-12 mb-2">
+          <label className="fancy">
+            Offer Visibility<span className="redstar">*</span>
+          </label>
+          <SelectComponent
+            options={VisibilityOptions}
+            name="offerVigibility"
+            value={values.offerVigibility}
+            onChange={setFieldValue}
+            onBlur={setFieldTouched}
+            error={errors.offerVigibility}
+            touched={touched.offerVigibility}
+          />
+          {/* <ul className="form-help">
+            <li>Active: active campaign can be run</li>
+            <li>Pause: stop the campaign</li>
+            <li>Disabled: disabled not visible to publisher</li>
+          </ul> */}
+        </div>
         <div className="col-md-12 mb-2">
           <label className="fancy">
             Status<span className="redstar">*</span>
@@ -273,26 +349,7 @@ const BasicDetail = ({
             </li>
           </ul>
         </div> */}
-      
-        <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-        <div className="form-group">
-        <label className="fancy">
-            Preview Url<span className="redstar">*</span>
-            </label>
-            <textarea type="text" className="form-control" name="previewurl" required />
-            {/* <ErrorMessage name="previewurl" component={TextError} /> */}
-          </div>
-        </div>
-        <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-        <div className="form-group">
-        <label className="fancy">
-            Tracking Link<span className="redstar">*</span>
-            </label>
-            <textarea type="text" className="form-control" name="trackinglink" required />
-            {/* <ErrorMessage name="previewurl" component={TextError} /> */}
-          </div>
-        </div>
-        <div className="col-md-12 mb-2">
+        {/* <div className="col-md-12 mb-2">
           <Datepicker
             name="expiryDate"
             title="Expiry Date"
@@ -302,7 +359,44 @@ const BasicDetail = ({
             error={errors.expiryDate}
             touched={touched.expiryDate}
           />
-        </div>
+        </div> */}
+
+                  <div className="col-md-12 mb-2">
+                  <label className="fancy d-block">Campaign Start/End Date</label>
+                    <div className="row"> 
+                        {/* <div className="col-md-4">   
+                            <div className="">
+                                <label className="fancy d-block">Campaign Start/End Date</label>
+                                <div className="custom-control custom-switch">
+                                    <Field type="checkbox" name="isCampaignHasStartEndDate" className="custom-control-input" id="isCampaignStartEndDate" />
+                                    <label className="custom-control-label" htmlFor="isCampaignStartEndDate"></label>
+                                </div>                              
+                            </div> 
+                        </div>                       */}
+                        <div className="col-md-4">                      
+                            <Datepicker
+                                name="campaignStartDate"
+                                title="Start Date"
+                                value={values.campaignStartDate}
+                                onChange={setFieldValue}
+                                onBlur={setFieldTouched}
+                                error={errors.campaignStartDate}
+                                touched={touched.campaignStartDate}
+                                showTimeSelect
+                                timeFormat="HH:mm" />
+                        </div>
+                        <div className="col-md-4">  
+                            <Datepicker
+                                name="campaignEndDate"
+                                title="End Date"
+                                value={values.campaignEndDate}
+                                onChange={setFieldValue}
+                                onBlur={setFieldTouched}
+                                error={errors.campaignEndDate}
+                                touched={touched.campaignEndDate} />                    
+                        </div>
+                    </div>
+                </div>
         </div>
       </div>
   );

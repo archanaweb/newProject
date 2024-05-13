@@ -167,9 +167,14 @@ export const validationSchemaEdit = Yup.object({
 
 
 export const StatusOptions = [
-    { value: 'ACTIVE', label: 'Active' },
+    { value: 'APPROVED', label: 'Approved' },
     { value: 'PAUSED', label: 'Paused' },
-    { value: 'DISABLED', label: 'Disabled' },
+    { value: 'ENDED', label: 'Ended' },
+];
+export const VisibilityOptions = [
+    { value: 'PUBLIC', label: 'Public' },
+    { value: 'PRIVATE', label: 'Private' },
+    { value: 'REQUIRED APPROVAL', label: 'Public + Required Approval' },
 ];
 
 export const PrivacyOptions = [

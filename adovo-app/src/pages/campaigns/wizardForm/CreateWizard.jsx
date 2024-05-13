@@ -18,6 +18,7 @@ import {
 import BasicDetail from './partial/BasicDetail';
 import Tracking from './partial/Tracking';
 import RevenuePayout from './partial/RevenuePayout';
+import TrackingPaymentDetails from './partial/TrackingPaymentDetails';
 
 const CreateWizardCampaign = () => {
 const [step, setStep] = useState(1);
@@ -83,12 +84,15 @@ const [step, setStep] = useState(1);
   };
 
   const nextStep = () => {
-    setStep(step + 1);
+    setStep(2);
   };
 
   const prevStep = () => {
     setStep(step - 1);
   };
+  useEffect(()=>{
+    console.log('step =', step)
+  },[step])
 
   return (
     <Formik
@@ -104,7 +108,7 @@ const [step, setStep] = useState(1);
             <WizardFormWrapper className="form-wrapper">
               <div className="header bg-white py-2 rounded">
                 <div className="container-fluid px-1">
-                  <div className="row">
+                  <div className="row form-sticky">
                     <div className="col-md-8 right-container">
                       <div className="">
                         <Form className='addForm'>
@@ -116,30 +120,40 @@ const [step, setStep] = useState(1);
                             touched={touched}
                           />
                           <div className='pt-3 text-end'>
-                           <button type="button" onClick={nextStep} className='p-2 px-4 border rounded bg-primary btn text-white'>Next</button>
+                           <button type="button" onClick={()=> setStep(2)} className='p-2 px-4 border rounded bg-primary btn text-white'>Next</button>
                            </div>
+                           </>}
+                           {step === 2 && <>
+                           <TrackingPaymentDetails 
+                            values={values}
+                            setFieldValue={setFieldValue}
+                            errors={errors}
+                            setFieldTouched={setFieldTouched}
+                            touched={touched}
+                           
+                           />
                            </>}
                         </Form>
                       </div>
                     </div>
                     <div className='col-md-4'>
                         <div className='stepsWrap p-3 primary_bg'>
-                            <div className='d-flex flex-column align-items-center text-white stepItem active mb-2'>
+                            <div className={step === 1 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 
                                 <span>1. Basic Information</span>
                                 <div className='stepProgress'></div>
                             </div>
-                            <div className='d-flex flex-column align-items-center text-white stepItem mb-2'>
+                            <div className={step === 2 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 
                                 <span>2. Revenue, Payout & Goals</span>
                                 <div className='stepProgress'></div>
                             </div>
-                            <div className='d-flex flex-column align-items-center text-white stepItem mb-2'>
+                            <div className={step === 3 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 
                                 <span>3. Advanced Settings</span>
                                 <div className='stepProgress'></div>
                             </div>
-                            <div className='d-flex flex-column align-items-center text-white stepItem mb-2'>
+                            <div className={step === 3 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 
                                 <span>4. Targeting</span>
                                 <div className='stepProgress'></div>

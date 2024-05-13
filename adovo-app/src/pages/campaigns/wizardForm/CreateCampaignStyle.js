@@ -69,6 +69,21 @@ export const WizardFormWrapper = styled.div`
         font-size: 13px;
         font-weight: 600;
     }
+    label.tab{
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 12px;
+    }
+    label.tab span {
+        border: 1px solid #a7a7a7;
+        padding: 2px 12px;
+        border-radius: 4px;
+    }
+    label.tab span.editorActive {
+        background: #535353;
+        color: #fff;
+    }
 
     .form-control{
         border-radius: 2px;
@@ -306,7 +321,7 @@ export const WizardFormWrapper = styled.div`
     }
     .fileUpload input{display:none}
     .fileUpload {
-        padding: 1rem 1.5rem;
+        padding: .7rem 1.5rem;
         background: transparent;
         // box-shadow: 2px 2px 2px #aaa;
         font: 1em Arial, sans-serif;
@@ -319,8 +334,8 @@ export const WizardFormWrapper = styled.div`
         -ms-user-select: none;
         border: 1px solid #8f8f8f;
         border-radius: 4px;
-        height: 80px;
-        width: 180px;
+        height: auto;
+        width: 100%;
         text-align: center;
         vertical-align: middle;
         display: flex;
@@ -336,5 +351,14 @@ export const WizardFormWrapper = styled.div`
     .fileUpload:active{
         top:2px; 
         box-shadow:none;
+       }
+       .stepsWrap{
+        position: sticky;
+        top: 0;
+        border-radius: 14px;
+       }
+       .form-sticky{
+        overflow-y: auto;
+        height: 100vh;
        }
 `

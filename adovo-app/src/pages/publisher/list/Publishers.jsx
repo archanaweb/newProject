@@ -30,7 +30,7 @@ const Publishers  = () => {
                     <div className="card equalHeight-1 bg-shadow mb-4 list list_box">
                         <div className="card-body p-0">
                             <TopFilter setOpenModal={setOpenModal}  openModal={openModal}/>
-                            <PublisherTable />
+                            <PublisherTable setOpenModal={setOpenModal}/>
                         </div>
                     </div>
                 </div>

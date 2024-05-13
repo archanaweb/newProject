@@ -41,6 +41,7 @@ function PublisherForm({ openModal, setOpenModal }) {
         notifySuccess(`Publisher ${message} successfully`);
         dispatch(fetchDropdowndPublishers());
         setInitialValues(initialValues);
+        setOpenModal(false)
       })
       .catch((error) => {
         dispatch(hideLoader());
