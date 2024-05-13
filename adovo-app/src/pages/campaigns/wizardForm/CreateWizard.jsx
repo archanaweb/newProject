@@ -109,7 +109,7 @@ const [step, setStep] = useState(1);
               <div className="header bg-white py-2 rounded">
                 <div className="container-fluid px-1">
                   <div className="row form-sticky">
-                    <div className="col-md-8 right-container">
+                    <div className="col-md-9 right-container">
                       <div className="">
                         <Form className='addForm'>
                          { step === 1 && <> <BasicDetail
@@ -132,11 +132,14 @@ const [step, setStep] = useState(1);
                             touched={touched}
                            
                            />
+                           <div className='pt-3 text-end'>
+                           <button type="button" onClick={()=> setStep(1)} className='p-2 px-4 border rounded bg-primary btn text-white'>Prev</button>
+                           </div>
                            </>}
                         </Form>
                       </div>
                     </div>
-                    <div className='col-md-4'>
+                    <div className='col-md-3'>
                         <div className='stepsWrap p-3 primary_bg'>
                             <div className={step === 1 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 

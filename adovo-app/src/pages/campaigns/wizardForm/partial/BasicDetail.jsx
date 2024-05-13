@@ -15,6 +15,9 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 import { StatusOptions, PrivacyOptions, VisibilityOptions } from '../../campaignConfig';
 import TextError from '../../../../components/Form/TextError';
+import ReactDatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import TimePicker from '@ashwinthomas/react-time-picker-dropdown';
 
 const BasicDetail = ({
   values,
@@ -36,6 +39,8 @@ const BasicDetail = ({
   };
 
   const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [timeValue, setTimeValue] = useState('00:00:00');
   const [editor, setEditor] = useState('desc');
   const [showVerticalModal, setShowVerticalModal] = useState(false);
   const advertisers = useSelector(
@@ -45,8 +50,12 @@ const BasicDetail = ({
   const verticals = useSelector((state) => state.campaign.verticals);
   const dispatch = useDispatch();
 
+  const handleTimeChange = (value)=> {
+    setTimeValue(value)
+  }
+
   return (
-    <div className="tab-pane fade rounded show active px-4">
+    <div className="tab-pane fade rounded show active">
       <h4 className="mb-4 h3"> Details </h4>
       <div className="row m-0">
       <div className="d-flex justify-content-between align-items-start gap-4 mb-3">
@@ -82,12 +91,12 @@ const BasicDetail = ({
             error={errors.advertiserId}
             touched={touched.advertiserId}
           />
-          <p className="m-0 help">
+          {/* <p className="m-0 help">
             Select the advertiser from which you have received this campaign
-          </p>
+          </p> */}
         </div>
         </div>
-
+      <div className='mb-2'>
         <div className="form-group">
         <label className="fancy">
             External Offer Id<span className="redstar">*</span>
@@ -95,7 +104,7 @@ const BasicDetail = ({
             <Field type="text" className="form-control" name="externalOfferId" required />
             <ErrorMessage name="name" component={TextError} />
           </div>
-
+          </div>
         <div className="col-md-12 mb-2">
           <label className="fancy">Category</label>
 
@@ -305,7 +314,7 @@ const BasicDetail = ({
             <li>Disabled: disabled not visible to publisher</li>
           </ul> */}
         </div>
-        <div className="col-md-12 mb-2">
+        <div className="col-md-12 mb-3">
           <label className="fancy">
             Status<span className="redstar">*</span>
           </label>
@@ -372,8 +381,9 @@ const BasicDetail = ({
                                     <label className="custom-control-label" htmlFor="isCampaignStartEndDate"></label>
                                 </div>                              
                             </div> 
-                        </div>                       */}
-                        <div className="col-md-4">                      
+                        </div>       
+                        */}
+                        <div className="col-md-3">                     
                             <Datepicker
                                 name="campaignStartDate"
                                 title="Start Date"
@@ -382,20 +392,61 @@ const BasicDetail = ({
                                 onBlur={setFieldTouched}
                                 error={errors.campaignStartDate}
                                 touched={touched.campaignStartDate}
-                                showTimeSelect
-                                timeFormat="HH:mm" />
+                               />
                         </div>
-                        <div className="col-md-4">  
+                        <div className="col-md-3">  
                             <Datepicker
-                                name="campaignEndDate"
-                                title="End Date"
-                                value={values.campaignEndDate}
-                                onChange={setFieldValue}
-                                onBlur={setFieldTouched}
-                                error={errors.campaignEndDate}
-                                touched={touched.campaignEndDate} />                    
+                              name="campaignEndDate"
+                              title="End Date"
+                              value={values.campaignEndDate}
+                              onChange={setFieldValue}
+                              onBlur={setFieldTouched}
+                              error={errors.campaignEndDate}
+                              touched={touched.campaignEndDate} />                    
+                        </div>
+                        <div className="col-md-3">
+                  <label>Daily Start/Stop</label>
+                          <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
+                            <span class="switch">
+                              <input id="switch-rounded" type="checkbox" />
+                              <label for="switch-rounded"></label>
+                            </span>
+                          </div>
                         </div>
                     </div>
+                </div>
+                <div className='col-md-12 mb-2'>
+                  <div className='row'>
+                {/* <div className="col-md-3">
+                  <label>Daily Start/Stop</label>
+                          <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
+                            <span class="switch">
+                              <input id="switch-rounded" type="checkbox" />
+                              <label for="switch-rounded"></label>
+                            </span>
+                          </div>
+                        </div> */}
+                        <div className="col-md-3">  
+                        <label>Start</label>
+                                <TimePicker
+                                  defaultValue={timeValue}
+                                  useTwelveHourFormat={true}
+                                  onTimeChange={handleTimeChange} 
+                                  showCloseIcon={false}  
+                                  showClockIcon={true}     
+                              />
+                        </div>
+                        <div className="col-md-4">  
+                        <label>Stop</label>
+                                <TimePicker
+                                  defaultValue={timeValue}
+                                  useTwelveHourFormat={true}
+                                  onTimeChange={handleTimeChange} 
+                                  showCloseIcon={false}  
+                                  showClockIcon={true}     
+                              />
+                        </div>
+                        </div>
                 </div>
         </div>
       </div>

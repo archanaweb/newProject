@@ -361,4 +361,45 @@ export const WizardFormWrapper = styled.div`
         overflow-y: auto;
         height: 100vh;
        }
+       .time-enable .switch {
+        display: inline-block;
+      }
+      
+      .time-enable .switch input {
+        display: none;
+      }
+      
+      .time-enable .switch label {
+        display: block;
+        width: 60px;
+        height: 30px;
+        padding: 3px;
+        border-radius: 15px;
+        border: 2px solid #343434;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      
+      .time-enable .switch label::after {
+        content: "";
+        display: inherit;
+        width: 20px;
+        height: 20px;
+        border-radius: 12px;
+        background: #343434;
+        transition: 0.3s;
+      }
+      
+      .time-enable .switch input:checked ~ label {
+        border-color: #5373d1;
+        background-color: #5373d1
+      }
+      
+      .time-enable .switch input:checked ~ label::after {
+        translate: 30px 0;
+        background: #fff;
+      }
+      .text-white {
+        color: #fff !important;
+      }
 `

@@ -60,7 +60,7 @@ const DatepickerWrapper = styled.div`
     
 `
 
-const Datepicker = ({name, title, value, onChange, onBlur, error, touched}) => {
+const Datepicker = ({name, title, value, onChange, onBlur, error, touched, }) => {
     const [date, setDate] = useState(new Date());
     
     useEffect(() => {
@@ -85,7 +85,8 @@ const Datepicker = ({name, title, value, onChange, onBlur, error, touched}) => {
     return (
         <DatepickerWrapper>
             <label className="fancy">{title}</label>
-            <DatePicker type="text" className="form-control" selected={date} onChange={(date) => handleChange(date)} onBlur={handleBlur}/>
+            <DatePicker type="text" className="form-control" selected={date} onChange={(date) => handleChange(date)} onBlur={handleBlur} timeFormat="HH:mm:ss"
+                                showTimeSelect dateFormat="dd-MM-yyyy HH:mm:ss"/>
             {!!error && touched && (
                 <div className='error'>{error}</div>
             )} 
