@@ -51,6 +51,7 @@ const [step, setStep] = useState(1);
   }, [id, dispatch]);
 
   const onSubmit = async (values) => {
+    console.log('form data', values)
     setPending(true);
     dispatch(showLoader());
     const baseUrl = `${BASE_SERVER_URL}/campaigns`;
@@ -83,17 +84,6 @@ const [step, setStep] = useState(1);
       });
   };
 
-  const nextStep = () => {
-    setStep(2);
-  };
-
-  const prevStep = () => {
-    setStep(step - 1);
-  };
-  useEffect(()=>{
-    console.log('step =', step)
-  },[step])
-
   return (
     <Formik
       innerRef={formikRef}
@@ -106,8 +96,24 @@ const [step, setStep] = useState(1);
         return (
           <PageLayout>
             <WizardFormWrapper className="form-wrapper">
-              <div className="header bg-white py-2 rounded">
-                <div className="container-fluid px-1">
+              <div className="header bg-white rounded">
+                <div className="container-fluid px-0">
+                  <div className='top-tabs'>
+                  <div className='p-1 d-flex justify-content-start align-items-center gap-3'>
+                            <div className={step === 1 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(1)}>
+                              <span>General Information</span>
+                            </div>
+                            <div className={step === 2 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(2)}>
+                              <span>Tracking & Payout</span>
+                            </div>
+                            <div className={step === 3 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(3)}>
+                              <span>Creatives</span>
+                            </div>
+                            <div className={step === 4 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(4)}>
+                              <span>Landing Page</span>
+                            </div>
+                        </div> 
+                  </div>
                   <div className="row form-sticky">
                     <div className="col-md-9 right-container">
                       <div className="">
@@ -119,8 +125,9 @@ const [step, setStep] = useState(1);
                             setFieldTouched={setFieldTouched}
                             touched={touched}
                           />
-                          <div className='pt-3 text-end'>
-                           <button type="button" onClick={()=> setStep(2)} className='p-2 px-4 border rounded bg-primary btn text-white'>Next</button>
+                          <div className='pt-3 pb-2 d-flex gap-2 justify-content-end align-items-center'>
+                            <button type="button" className='p-1 px-3 border rounded primary_bg btn text-white'>Save</button>
+                            <button type="button" onClick={()=> setStep(2)} className='p-1 px-3 border rounded primary_bg btn text-white'>Next</button>
                            </div>
                            </>}
                            {step === 2 && <>
@@ -132,15 +139,16 @@ const [step, setStep] = useState(1);
                             touched={touched}
                            
                            />
-                           <div className='pt-3 text-end'>
-                           <button type="button" onClick={()=> setStep(1)} className='p-2 px-4 border rounded bg-primary btn text-white'>Prev</button>
+                           <div className='pt-3 pb-2 d-flex gap-2 justify-content-end align-items-center'>
+                              <button type="submit" className='p-1 px-3 border rounded primary_bg btn text-white'>Save</button>
+                              <button type="button" onClick={()=> setStep(1)} className='p-1 px-3 border rounded primary_bg btn text-white'>Prev</button>
                            </div>
                            </>}
                         </Form>
                       </div>
                     </div>
                     <div className='col-md-3'>
-                        <div className='stepsWrap p-3 primary_bg'>
+                        {/* <div className='stepsWrap p-3 primary_bg'>
                             <div className={step === 1 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 
                                 <span>1. Basic Information</span>
@@ -161,7 +169,7 @@ const [step, setStep] = useState(1);
                                 <span>4. Targeting</span>
                                 <div className='stepProgress'></div>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                   </div>
                 </div>

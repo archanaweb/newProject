@@ -77,11 +77,11 @@ export const WizardFormWrapper = styled.div`
     }
     label.tab span {
         border: 1px solid #a7a7a7;
-        padding: 2px 12px;
+        padding: 6px 12px;
         border-radius: 4px;
     }
     label.tab span.editorActive {
-        background: #535353;
+        background: #7c7c7c;
         color: #fff;
     }
 
@@ -294,11 +294,34 @@ export const WizardFormWrapper = styled.div`
         font-size: 13px;
         border-radius: 2px;
     }
+    .top-tabs{
+        border-bottom: 1px solid #d3d3d3;
+        position: fixed;
+        top: 37px;
+        height: 70px;
+        width: 100%;
+        background: #fff;
+        z-index: 999;
+        padding-top: 20px;
+        box-shadow: 0 0px 4px #34343445;
+        padding-left: 15px;
+    }
     .stepItem{
         opacity: .5;
+        cursor: pointer
+    }
+    .stepItem span{
+        color: #343434;
+        opacity: .9
     }
     .stepItem.active{
-        opacity: 1;
+        opacity: .6;
+    }
+    .stepItem.active span{
+        padding: 6px 12px;
+        border-radius: 4px;
+        border: 1px solid;
+        color: #0d6efd;
     }
     .stepItem i {
         font-size: 28px;
@@ -312,12 +335,16 @@ export const WizardFormWrapper = styled.div`
         justify-content: center;
     }
     .stepProgress {
-        height: 63px;
-        width: 2px;
+        height: 2px;
+        width: 100px;
         background: #fff;
         border-radius: 20px;
         opacity: .9;
         margin: 10px 0;
+    }
+    .form-heading{
+        color: #474747;
+        font-size: 20px;
     }
     .fileUpload input{display:none}
     .fileUpload {
@@ -358,8 +385,8 @@ export const WizardFormWrapper = styled.div`
         border-radius: 14px;
        }
        .form-sticky{
-        overflow-y: auto;
-        height: 100vh;
+        padding-top: 50px;
+        padding-left: 20px
        }
        .time-enable .switch {
         display: inline-block;
@@ -371,9 +398,9 @@ export const WizardFormWrapper = styled.div`
       
       .time-enable .switch label {
         display: block;
-        width: 60px;
-        height: 30px;
-        padding: 3px;
+        width: 54px;
+        height: 24px;
+        padding: 2px;
         border-radius: 15px;
         border: 2px solid #343434;
         cursor: pointer;
@@ -383,8 +410,8 @@ export const WizardFormWrapper = styled.div`
       .time-enable .switch label::after {
         content: "";
         display: inherit;
-        width: 20px;
-        height: 20px;
+        width: 16px;
+        height: 16px;
         border-radius: 12px;
         background: #343434;
         transition: 0.3s;
@@ -396,10 +423,22 @@ export const WizardFormWrapper = styled.div`
       }
       
       .time-enable .switch input:checked ~ label::after {
-        translate: 30px 0;
+        translate: 29px 0;
         background: #fff;
       }
       .text-white {
         color: #fff !important;
+      }
+      .ck-editor__main .ck.ck-content{
+        height: 150px;
+      }
+      .tp_inputWrapper{
+        border: 1px solid #959595;
+        border-radius: 3px;
+      }
+      input.tp_inputBox{
+        padding: 8px 8px;
+        width: 125px;
+        font-size: .9rem;
       }
 `

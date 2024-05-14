@@ -127,7 +127,8 @@ const GlobalStyles = createGlobalStyle`
   .addForm label {
     font-size: 13px;
     font-weight: bold;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    color: #343434;
   }
   .addForm .form-control {
     border-radius: 6px;

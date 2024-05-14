@@ -16,8 +16,8 @@ function TrackingPaymentDetails({
 }) {
   return (
     <>
-       <div className="tab-pane fade rounded show active px-4">
-        <h4 className="mb-4 h3"> Tracking & Payments Details </h4>
+       <div className="tab-pane fade rounded show active">
+        <h4 className="mb-3 h3 form-heading"> Tracking & Payments Details </h4>
         <div className="row m-0">
         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
         <div className="form-group">

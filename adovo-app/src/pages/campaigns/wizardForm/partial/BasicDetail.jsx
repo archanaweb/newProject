@@ -56,24 +56,23 @@ const BasicDetail = ({
 
   return (
     <div className="tab-pane fade rounded show active">
-      <h4 className="mb-4 h3"> Details </h4>
+      <h4 className="mb-3 h3 form-heading"> Details </h4>
       <div className="row m-0">
-      <div className="d-flex justify-content-between align-items-start gap-4 mb-3">
-        <div className="form-group">
+      <div className="d-flex justify-content-between align-items-start gap-4 mb-2">
+        {/* <div className="form-group">
           <label>Offer icon</label>
         <label className="fancy fileUpload">
-        {/* <i className="fa-solid fa-cloud-arrow-up"></i> */}
           <span>Upload offer image</span>
-            <Field type="file" name="image" id="image" className="form-control" required />
+            <Field type="file" name="image" id="image" className="form-control" />
           </label>
           
             <ErrorMessage name="name" component={TextError} />
-          </div>
+          </div> */}
           <div className="form-group">
-        <label className="fancy">
-            Offer Name<span className="redstar">*</span>
+          <label className="fancy">
+               Title<span className="redstar">*</span>
             </label>
-            <Field type="text" className="form-control" name="title" required />
+            <Field type="text" className="form-control" name="title" />
             <ErrorMessage name="name" component={TextError} />
           </div>
         </div>
@@ -101,7 +100,7 @@ const BasicDetail = ({
         <label className="fancy">
             External Offer Id<span className="redstar">*</span>
             </label>
-            <Field type="text" className="form-control" name="externalOfferId" required />
+            <Field type="text" className="form-control" name="externalOfferId" />
             <ErrorMessage name="name" component={TextError} />
           </div>
           </div>
@@ -134,8 +133,8 @@ const BasicDetail = ({
           </div>
         </div>
       
-        <div className="col-md-12 mb-2 mt-2">
-          <label className="fancy tab">
+        <div className="col-md-12 mb-3 mt-2">
+          <label className="fancy tab mb-3">
               <span onClick={()=> setEditor('desc')} className={editor === 'desc' ? 'editorActive' : ''}>Description</span>
               <span onClick={()=> setEditor('privateNote')} className={editor === 'privateNote' ? 'editorActive' : ''}>Private Note</span>
               <span onClick={()=> setEditor('offerTerms')} className={editor === 'offerTerms' ? 'editorActive' : ''}>Offer Terms</span>
@@ -144,7 +143,7 @@ const BasicDetail = ({
           {/* <Field name="description" as="textarea" className="form-control" /> */}
                 {editor === 'desc' && <CKEditor
                             editor={ ClassicEditor }
-                            data="<p>Hello from CKEditor&nbsp;5!</p>"
+                            data="<p>Write description here...</p>"
                             onReady={ editor => {
                                 // You can store the "editor" and use when it is needed.
                                 console.log( 'Editor is ready to use!', editor );
@@ -161,7 +160,7 @@ const BasicDetail = ({
                         />}
                 {editor === 'privateNote' && <CKEditor
                             editor={ ClassicEditor }
-                            data="<p>Hello from CKEditor&nbsp;5!</p>"
+                            data="<p>Write privateNote here...</p>"
                             onReady={ editor => {
                                 // You can store the "editor" and use when it is needed.
                                 console.log( 'Editor is ready to use!', editor );
@@ -178,7 +177,7 @@ const BasicDetail = ({
                         />}
                 {editor === 'offerTerms' && <CKEditor
                             editor={ ClassicEditor }
-                            data="<p>Hello from CKEditor&nbsp;5!</p>"
+                            data="<p>Write offerTerms here...</p>"
                             onReady={ editor => {
                                 // You can store the "editor" and use when it is needed.
                                 console.log( 'Editor is ready to use!', editor );
@@ -196,7 +195,7 @@ const BasicDetail = ({
 
                 {editor === 'kpi' &&  <CKEditor
                     editor={ ClassicEditor }
-                    data="<p>Hello from CKEditor&nbsp;5!</p>"
+                    data="<p>Write kpi here...</p>"
                     onReady={ editor => {
                         // You can store the "editor" and use when it is needed.
                         console.log( 'Editor is ready to use!', editor );
@@ -236,7 +235,7 @@ const BasicDetail = ({
             You can enter the KPI provided by the advertiser
           </p>
         </div> */}
-        <div className="col-md-12 mb-2">
+        <div className="col-md-12 mb-3">
           <label className="fancy d-block">Traffic sources</label>
           <Checkbox
             label="Web sites"
@@ -371,7 +370,18 @@ const BasicDetail = ({
         </div> */}
 
                   <div className="col-md-12 mb-2">
-                  <label className="fancy d-block">Campaign Start/End Date</label>
+                    <div className='d-flex'>
+                  <label className=" w-50 fancy d-block mb-2 text-primary">Campaign Start/End Date</label>
+                  <div className="d-flex justify-content-start align-items-center gap-2 mb-2">
+                  <label className=''>Daily Start/Stop</label>
+                          <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
+                            <span className="switch">
+                              <input id="switch-rounded" type="checkbox" />
+                              <label for="switch-rounded"></label>
+                            </span>
+                          </div>
+                        </div>
+                        </div>
                     <div className="row"> 
                         {/* <div className="col-md-4">   
                             <div className="">
@@ -404,28 +414,6 @@ const BasicDetail = ({
                               error={errors.campaignEndDate}
                               touched={touched.campaignEndDate} />                    
                         </div>
-                        <div className="col-md-3">
-                  <label>Daily Start/Stop</label>
-                          <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
-                            <span class="switch">
-                              <input id="switch-rounded" type="checkbox" />
-                              <label for="switch-rounded"></label>
-                            </span>
-                          </div>
-                        </div>
-                    </div>
-                </div>
-                <div className='col-md-12 mb-2'>
-                  <div className='row'>
-                {/* <div className="col-md-3">
-                  <label>Daily Start/Stop</label>
-                          <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
-                            <span class="switch">
-                              <input id="switch-rounded" type="checkbox" />
-                              <label for="switch-rounded"></label>
-                            </span>
-                          </div>
-                        </div> */}
                         <div className="col-md-3">  
                         <label>Start</label>
                                 <TimePicker
@@ -436,7 +424,7 @@ const BasicDetail = ({
                                   showClockIcon={true}     
                               />
                         </div>
-                        <div className="col-md-4">  
+                        <div className="col-md-3">  
                         <label>Stop</label>
                                 <TimePicker
                                   defaultValue={timeValue}
@@ -446,6 +434,21 @@ const BasicDetail = ({
                                   showClockIcon={true}     
                               />
                         </div>
+                       
+                    </div>
+                </div>
+                <div className='col-md-12 mb-2'>
+                  <div className='row'>
+                {/* <div className="col-md-3">
+                  <label>Daily Start/Stop</label>
+                          <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
+                            <span className="switch">
+                              <input id="switch-rounded" type="checkbox" />
+                              <label for="switch-rounded"></label>
+                            </span>
+                          </div>
+                        </div> */}
+                      
                         </div>
                 </div>
         </div>

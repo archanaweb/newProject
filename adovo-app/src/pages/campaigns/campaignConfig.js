@@ -89,15 +89,20 @@ export const columnConfig = [
 ];
 
 export const campaignInitialValues = {
-    objective: '',
     advertiserId: '',
-    managerId: '',
+    externalOfferId: '',
     title: '',
     description: '',    
     kpiDescription: '',
+    privateNote: '',
+    offerTerms: '',
     trafficSourceList: [], 
     status: '',  
     privacy: '', 
+    startDate: '',
+    endDate: '',
+    startTime: '',
+    stopTime: '',
     expiryDate: '', 
     categoryList: [], 
     verticalList: [], 
@@ -113,7 +118,13 @@ export const campaignInitialValues = {
     revenue: '',
     payout: '',
     goal: 'Default',
-    geoList: []
+    geoList: [],
+    appName: '',
+    appId: '',
+    devices: [],
+    operatingSystem: ''
+
+
 }
 
 export const validationSchemaAdd = Yup.object({
