@@ -68,7 +68,7 @@ const TopFilter = ({ openModal, setOpenModal }) => {
   }, []);
 
   return (
-    <div className="topFilter pt-2 pb-2">
+    <div className="topFilter">
       <ActionFilter />
       {/* <div className="row align-items-center m-0">
                 <div className="col-lg-12">

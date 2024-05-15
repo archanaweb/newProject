@@ -123,40 +123,37 @@ export const campaignInitialValues = {
     appId: '',
     devices: [],
     operatingSystem: ''
-
-
 }
 
 export const validationSchemaAdd = Yup.object({
-    
-    objective: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),
-    title: Yup.string()
-        .min(2, 'Minimum should be 2 characters')
-        .required(REQ_FIELD_ERROR_MSG),
-    status: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),
-    advertiserId: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),      
-    privacy: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),  
+    // objective: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),
+    // title: Yup.string()
+    //     .min(2, 'Minimum should be 2 characters')
+    //     .required(REQ_FIELD_ERROR_MSG),
+    // status: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),
+    // advertiserId: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),      
+    // privacy: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),  
 
-    trackingUrl: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),
+    // trackingUrl: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),
     
-    paymentType: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG), 
-    paymentCurrency: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),   
-    revenue: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),      
-    payout: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),  
-    goal: Yup.string()
-        .required(REQ_FIELD_ERROR_MSG),
-    geoList: Yup.array()
-        .min(1, REQ_FIELD_ERROR_MSG)
-        .required(REQ_FIELD_ERROR_MSG),
+    // paymentType: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG), 
+    // paymentCurrency: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),   
+    // revenue: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),      
+    // payout: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),  
+    // goal: Yup.string()
+    //     .required(REQ_FIELD_ERROR_MSG),
+    // geoList: Yup.array()
+    //     .min(1, REQ_FIELD_ERROR_MSG)
+    //     .required(REQ_FIELD_ERROR_MSG),
 });
 
 export const validationSchemaEdit = Yup.object({

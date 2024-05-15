@@ -51,7 +51,7 @@ const [step, setStep] = useState(1);
   }, [id, dispatch]);
 
   const onSubmit = async (values) => {
-    console.log('form data', values)
+    console.log('form data<><>', values)
     setPending(true);
     dispatch(showLoader());
     const baseUrl = `${BASE_SERVER_URL}/campaigns`;
@@ -93,6 +93,7 @@ const [step, setStep] = useState(1);
       onSubmit={onSubmit}
     >
       {({ values, setFieldValue, errors, setFieldTouched, touched }) => {
+        console.log('formData', values)
         return (
           <PageLayout>
             <WizardFormWrapper className="form-wrapper">
@@ -102,15 +103,19 @@ const [step, setStep] = useState(1);
                   <div className='p-1 d-flex justify-content-start align-items-center gap-3'>
                             <div className={step === 1 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(1)}>
                               <span>General Information</span>
+                              <div class="progressStep"></div>
                             </div>
                             <div className={step === 2 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(2)}>
                               <span>Tracking & Payout</span>
+                              <div class="progressStep"></div>
                             </div>
                             <div className={step === 3 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(3)}>
                               <span>Creatives</span>
+                              <div class="progressStep"></div>
                             </div>
                             <div className={step === 4 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(4)}>
                               <span>Landing Page</span>
+                              <div class="progressStep"></div>
                             </div>
                         </div> 
                   </div>
@@ -126,9 +131,9 @@ const [step, setStep] = useState(1);
                             touched={touched}
                           />
                           <div className='pt-3 pb-2 d-flex gap-2 justify-content-end align-items-center'>
-                            <button type="button" className='p-1 px-3 border rounded primary_bg btn text-white'>Save</button>
+                            {/* <button type="submit" className='p-1 px-3 border rounded primary_bg btn text-white'>Save</button> */}
                             <button type="button" onClick={()=> setStep(2)} className='p-1 px-3 border rounded primary_bg btn text-white'>Next</button>
-                           </div>
+                          </div>
                            </>}
                            {step === 2 && <>
                            <TrackingPaymentDetails 
@@ -137,7 +142,6 @@ const [step, setStep] = useState(1);
                             errors={errors}
                             setFieldTouched={setFieldTouched}
                             touched={touched}
-                           
                            />
                            <div className='pt-3 pb-2 d-flex gap-2 justify-content-end align-items-center'>
                               <button type="submit" className='p-1 px-3 border rounded primary_bg btn text-white'>Save</button>

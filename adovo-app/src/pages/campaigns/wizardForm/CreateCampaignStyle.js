@@ -308,17 +308,25 @@ export const WizardFormWrapper = styled.div`
     }
     .stepItem{
         opacity: .5;
-        cursor: pointer
+        display: flex;
+        justify-content: center;
+        cursor: pointer;
+        align-items: center;
+        gap: 10px;
     }
     .stepItem span{
         color: #343434;
-        opacity: .9
+        opacity: 1;
+        font-size: 14px;
+        padding: 6px 8px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
     }
     .stepItem.active{
         opacity: .6;
     }
     .stepItem.active span{
-        padding: 6px 12px;
+        padding: 6px 8px;
         border-radius: 4px;
         border: 1px solid;
         color: #0d6efd;
@@ -385,8 +393,9 @@ export const WizardFormWrapper = styled.div`
         border-radius: 14px;
        }
        .form-sticky{
-        padding-top: 50px;
-        padding-left: 20px
+        padding-top: 72px;
+        padding-left: 20px;
+        background: #fafafa;
        }
        .time-enable .switch {
         display: inline-block;
@@ -435,10 +444,17 @@ export const WizardFormWrapper = styled.div`
       .tp_inputWrapper{
         border: 1px solid #959595;
         border-radius: 3px;
+        background: #fff;
       }
       input.tp_inputBox{
         padding: 8px 8px;
         width: 125px;
         font-size: .9rem;
+      }
+      .progressStep {
+        background: #a3a3a3;
+        height: 3px;
+        width: 90px;
+        border-radius: 12px;
       }
 `

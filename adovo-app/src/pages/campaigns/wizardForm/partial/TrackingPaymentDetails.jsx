@@ -24,7 +24,7 @@ function TrackingPaymentDetails({
         <label className="fancy">
             Preview Url<span className="redstar">*</span>
             </label>
-            <textarea type="text" className="form-control" name="previewurl" required />
+            <Field as='textarea' className="form-control" name="previewurl"  />
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
@@ -33,7 +33,7 @@ function TrackingPaymentDetails({
             <label className="fancy">
               Tracking Link<span className="redstar">*</span>
             </label>
-            <textarea type="text" className="form-control" name="trackinglink" required />
+            <Field as='textarea'  className="form-control" name="trackinglink"  />
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
@@ -86,7 +86,7 @@ function TrackingPaymentDetails({
         <label className="fancy">
             Trafficback Url<span className="redstar">*</span>
             </label>
-            <textarea type="text" className="form-control" name="trackinglink" required />
+            <Field as='textarea' className="form-control" name="trackinglink"  />
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
@@ -142,14 +142,14 @@ function TrackingPaymentDetails({
             <div className="form-group">
             <label>Offer icon</label>
             <label className="fancy"></label>
-                <Field type="file" name="image" id="image" className="form-control" required />
+                <Field type="file" name="image" id="image" className="form-control"  />
                 <ErrorMessage name="name" component={TextError} />
             </div>
             <div className="form-group">
             <label className="fancy">
                 Offer Name<span className="redstar">*</span>
                 </label>
-                <Field type="text" className="form-control" name="title" required />
+                <Field type="text" className="form-control" name="title"  />
                 <ErrorMessage name="name" component={TextError} />
             </div>
             </div> */}

@@ -65,7 +65,7 @@ const ActionFilter  = () => {
       };
 
     return (
-     <div className="topFilter">
+     <div className="actionFilter">
            {!rowSelected && <> <div className="selectAction rounded">  
                 {/* <CheckPermission permission={UPDATE_PUBLISHER}> */}
                 {/* <Select

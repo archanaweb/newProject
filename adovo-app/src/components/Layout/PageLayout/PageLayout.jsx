@@ -15,7 +15,7 @@ const PageLayout = ({children}) => {
             <TrakleadLoader />
             <PageHeader />
                 <Content className="PageContent">
-                    <div className="container-fluid px-1">
+                    <div className="container-fluid px-0">
                         {children}
                     </div>
                 </Content>

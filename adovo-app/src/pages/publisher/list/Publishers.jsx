@@ -28,7 +28,7 @@ const Publishers  = () => {
             <PublisherList className="row m-0">
                 <div className="col-lg-12 p-0">
                     <div className="card equalHeight-1 bg-shadow mb-4 list list_box">
-                        <div className="card-body p-0">
+                        <div className="card-body p-2">
                             <TopFilter setOpenModal={setOpenModal}  openModal={openModal}/>
                             <PublisherTable setOpenModal={setOpenModal}/>
                         </div>
