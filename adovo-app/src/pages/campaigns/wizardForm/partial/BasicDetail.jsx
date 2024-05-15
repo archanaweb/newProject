@@ -58,7 +58,7 @@ const BasicDetail = ({
     <div className="tab-pane fade rounded show active">
       <h4 className="mb-3 h3 form-heading"> Details </h4>
       <div className="row m-0">
-      <div className="d-flex justify-content-between align-items-start gap-4 mb-2">
+      <div className="d-flex justify-content-between align-items-start gap-4 md-3">
         {/* <div className="form-group">
           <label>Offer icon</label>
         <label className="fancy fileUpload">
@@ -95,7 +95,7 @@ const BasicDetail = ({
           </p> */}
         </div>
         </div>
-      <div className='mb-2'>
+      <div className='md-3'>
         <div className="form-group">
         <label className="fancy">
             External Offer Id<span className="redstar">*</span>
@@ -104,7 +104,7 @@ const BasicDetail = ({
             <ErrorMessage name="name" component={TextError} />
           </div>
           </div>
-        <div className="col-md-12 mb-2">
+        <div className="col-md-12 md-3">
           <label className="fancy">Category</label>
 
           <div className="addFieldWrapper">
@@ -212,7 +212,7 @@ const BasicDetail = ({
                 />}
         </div>
 
-        {/* <div className="col-md-12 mb-2">
+        {/* <div className="col-md-12 md-3">
           <label className="fancy">KPI Description (Optional)</label>
           <CKEditor
                     editor={ ClassicEditor }
@@ -294,7 +294,7 @@ const BasicDetail = ({
           />
           <Checkbox label="SMSs" name="trafficSourceList" value="SMS" />
         </div>
-        <div className="col-md-12 mb-2">
+        <div className="col-md-12 md-3">
           <label className="fancy">
             Offer Visibility<span className="redstar">*</span>
           </label>
@@ -332,7 +332,7 @@ const BasicDetail = ({
             <li>Disabled: disabled not visible to publisher</li>
           </ul> */}
         </div>
-        {/* <div className="col-md-12 mb-2">
+        {/* <div className="col-md-12 md-3">
           <label className="fancy">
             Privacy<span className="redstar">*</span>
           </label>
@@ -357,7 +357,7 @@ const BasicDetail = ({
             </li>
           </ul>
         </div> */}
-        {/* <div className="col-md-12 mb-2">
+        {/* <div className="col-md-12 md-3">
           <Datepicker
             name="expiryDate"
             title="Expiry Date"
@@ -369,10 +369,10 @@ const BasicDetail = ({
           />
         </div> */}
 
-                  <div className="col-md-12 mb-2">
+                  <div className="col-md-12 md-3">
                     <div className='d-flex'>
-                  <label className=" w-50 fancy d-block mb-2 text-primary">Campaign Start/End Date</label>
-                  <div className="d-flex justify-content-start align-items-center gap-2 mb-2">
+                  <label className=" w-50 fancy d-block md-3 text-primary">Campaign Start/End Date</label>
+                  <div className="d-flex justify-content-start align-items-center gap-2 md-3">
                   <label className=''>Daily Start/Stop</label>
                           <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
                             <span className="switch">
@@ -437,7 +437,7 @@ const BasicDetail = ({
                        
                     </div>
                 </div>
-                <div className='col-md-12 mb-2'>
+                <div className='col-md-12 md-3'>
                   <div className='row'>
                 {/* <div className="col-md-3">
                   <label>Daily Start/Stop</label>
