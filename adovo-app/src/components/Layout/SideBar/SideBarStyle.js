@@ -7,7 +7,7 @@ export const MainSidebar = styled.aside`
       position: fixed;
       top: 0;
       left: 0;
-      padding-top: 85px;
+      padding-top: 52px;
       width: 200px;
       z-index: 810;
       -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
