@@ -37,7 +37,7 @@ function TrackingPaymentDetails({
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
-        <div className="col-md-6 md-3">
+        <div className="col-md-6 mb-3">
             <label className="fancy">
               Payment type<span className="redstar">*</span>
             </label>
@@ -51,7 +51,7 @@ function TrackingPaymentDetails({
               touched={touched.paymentType}
             />
           </div>
-          <div className="col-md-6 md-3">
+          <div className="col-md-6 mb-3">
             <label className="fancy">
               Currency<span className="redstar">*</span>
             </label>
@@ -66,7 +66,7 @@ function TrackingPaymentDetails({
             />
           </div>
           {/* <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-          <div className="col-md-12 md-3">
+          <div className="col-md-12 mb-3">
             <label className="fancy d-block">
               Currency<span className="redstar">*</span>
             </label>
@@ -90,14 +90,14 @@ function TrackingPaymentDetails({
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
-          <div className="col-md-6 md-3">
+          <div className="col-md-6 mb-3">
             <label className="fancy">
               Revenue<span className="redstar">*</span>
             </label>
             <Field type="number" className="form-control" name="revenue" />
             <ErrorMessage name="revenue" component={TextError} />
           </div>
-            <div className="col-md-6 md-3">
+            <div className="col-md-6 mb-3">
                 <label className="fancy">
                 Payout<span className="redstar">*</span>
                 </label>
@@ -105,7 +105,7 @@ function TrackingPaymentDetails({
                 <ErrorMessage name="payout" component={TextError} />
             </div>
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-            <div className="col-md-12 md-3">
+            <div className="col-md-12 mb-3">
                 <label className="fancy d-block">
                 Goal<span className="redstar">*</span>
                 </label>
@@ -114,7 +114,7 @@ function TrackingPaymentDetails({
             </div>
           </div>
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-            <div className="col-md-12 md-3">
+            <div className="col-md-12 mb-3">
                 <label className="fancy d-block">
                 Geo<span className="redstar">*</span>
                 </label>
@@ -129,12 +129,12 @@ function TrackingPaymentDetails({
                 />
             </div>
           </div>
-          <div className="col-md-6 md-3">
+          <div className="col-md-6 mb-3">
                     <label className="fancy">App Name</label>
                     <Field type="text" className="form-control" name="appName" />
                 </div>
 
-                <div className="col-md-6 md-3">
+                <div className="col-md-6 mb-3">
                     <label className="fancy">App ID</label>
                     <Field  type="text" className="form-control" name="appId" />
                 </div>
@@ -154,7 +154,7 @@ function TrackingPaymentDetails({
             </div>
             </div> */}
 
-                <div className="col-md-12 md-3">
+                <div className="col-md-12 mb-3">
                     <label className="fancy">Redirect Type</label>
                     <SelectComponent
                         options={RedirectTypeOptions}
@@ -170,14 +170,14 @@ function TrackingPaymentDetails({
                     <p className="help">302 redirect with hidden referrer - your tracking domain is used instead of the traffic source (supported by not all the browsers)</p> */}
                 </div>
 
-                <div className="col-md-12 md-3">
+                <div className="col-md-12 mb-3">
                     <label className="fancy">Unique Click Session Duration</label>
                     <Field type="text" className="form-control" name="uniqueClickSessionDuration" />
                     {/* <p className="help">Format: 1y2m3w4d5h6i7s<br/>
                     Scales must be one from: y(year), m(month), w(week), d(day), h(hour), i(minute), s(second)</p> */}
                 </div>
 
-                <div className="col-md-12 md-3">                      
+                <div className="col-md-12 mb-3">                      
                     <label className="fancy">Devices</label>
                     <MultiSelectComponent
                         options={DevicesOptions}
@@ -190,7 +190,7 @@ function TrackingPaymentDetails({
                     <p className="help m-0">Device to be used when working with smart link</p>
                 </div>
 
-                <div className="col-md-12 md-3">            
+                <div className="col-md-12 mb-3">            
                     <label className="fancy">Operating System</label>
                     <SelectComponent
                         options={OperatingSystemOptions}
@@ -202,9 +202,9 @@ function TrackingPaymentDetails({
                         touched={touched.operatingSystem} />
                 </div>
                 
-                    <div className='md-3'>
+                    <div className='mb-3'>
                   <label className="fancy">Deep Link</label>
-                <div className="col-md-12 md-3">                   
+                <div className="col-md-12 mb-3">                   
                     <Radio 
                       name='Deep Link'
                       label='enabled'
