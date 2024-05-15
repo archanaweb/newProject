@@ -393,7 +393,7 @@ const BasicDetail = ({
                             </div> 
                         </div>       
                         */}
-                        <div className="col-mb-3">                     
+                        <div className="col-md-3">                     
                             <Datepicker
                                 name="campaignStartDate"
                                 title="Start Date"
@@ -404,7 +404,7 @@ const BasicDetail = ({
                                 touched={touched.campaignStartDate}
                                />
                         </div>
-                        <div className="col-mb-3">  
+                        <div className="col-md-3">  
                             <Datepicker
                               name="campaignEndDate"
                               title="End Date"
@@ -414,7 +414,7 @@ const BasicDetail = ({
                               error={errors.campaignEndDate}
                               touched={touched.campaignEndDate} />                    
                         </div>
-                        <div className="col-mb-3">  
+                        <div className="col-md-3">  
                         <label>Start</label>
                                 <TimePicker
                                   defaultValue={timeValue}
@@ -424,7 +424,7 @@ const BasicDetail = ({
                                   showClockIcon={true}     
                               />
                         </div>
-                        <div className="col-mb-3">  
+                        <div className="col-md-3">  
                         <label>Stop</label>
                                 <TimePicker
                                   defaultValue={timeValue}
@@ -439,7 +439,7 @@ const BasicDetail = ({
                 </div>
                 <div className='col-md-12 mb-3'>
                   <div className='row'>
-                {/* <div className="col-mb-3">
+                {/* <div className="col-md-3">
                   <label>Daily Start/Stop</label>
                           <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
                             <span className="switch">
