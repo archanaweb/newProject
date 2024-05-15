@@ -5,7 +5,6 @@ import Select from 'react-select';
 import countries from '../../../../services/country';
 import {
   setStatusFilterValue,
-  setCountryFilterValue,
   setManagerFilterValue,
 } from '../../../../redux/reducers/publisher/publisherSlice';
 import { CREATE_PUBLISHER } from '../../../../constants/permission';
@@ -13,7 +12,7 @@ import CheckPermission from '../../../../components/UI/CheckPermission';
 import { Link } from 'react-router-dom';
 import ActionFilter from './ActionFilter';
 import SearchList from '../../../../components/SearchFilterDropdown/SearchList';
-
+import StaticList from '../../../../components/SearchFilterDropdown/StaticList';
 const statusOptions = [
   { value: 'ACTIVE', label: 'Active' },
   { value: 'PENDING', label: 'Pending' },
@@ -47,9 +46,6 @@ const TopFilter = ({ openModal, setOpenModal }) => {
   const [showStatusBox, setShowStatusBox] = useState(false);
   const statusFilterValue = useSelector(
     (state) => state.publisher.statusFilterValue
-  );
-  const countryFilterValue = useSelector(
-    (state) => state.publisher.countryFilterValue
   );
   const managerFilterValue = useSelector(
     (state) => state.publisher.managerFilterValue
@@ -143,18 +139,26 @@ const TopFilter = ({ openModal, setOpenModal }) => {
               >
                 {' '}
                 <span>Manager All </span>
-                <i className="fa-regular fa-user"></i>
+                {managerFilterValue.length === 0 ? (
+                  <i className="fa-regular fa-user"></i>
+                ) : (
+                  <span>{managerFilterValue.length}</span>
+                )}
               </button>
               {showSearchBox && (
                 <div ref={dropdownRef}>
-                  <SearchList
+                  <StaticList
                     title="Manager"
                     options={users}
-                    dynamicValue={true}
+                    action={setManagerFilterValue}
+                    actionPayloadKey="manager"
+                    close={setShowSearchBox}
+                    selectedOptions={managerFilterValue}
                   />
                 </div>
               )}
             </div>
+
             <div className="managerSearch relative">
               <button
                 onClick={() => setShowStatusBox(!showStatusBox)}
@@ -162,18 +166,26 @@ const TopFilter = ({ openModal, setOpenModal }) => {
               >
                 {' '}
                 <span>All Status </span>
-                <i className="fa-regular fa-user"></i>
+                {statusFilterValue.length === 0 ? (
+                  <i className="fa-regular fa-user"></i>
+                ) : (
+                  <span>{statusFilterValue.length}</span>
+                )}
               </button>
               {showStatusBox && (
                 <div ref={dropdownRef}>
-                  <SearchList
+                  <StaticList
                     title="Status"
                     options={statusOptions}
-                    dynamicValue={false}
+                    action={setStatusFilterValue}
+                    actionPayloadKey="status"
+                    close={setShowStatusBox}
+                    selectedOptions={statusFilterValue}
                   />
                 </div>
               )}
             </div>
+
             <div className="searchInput">
               <input type="text" placeholder="Search..." />
             </div>
