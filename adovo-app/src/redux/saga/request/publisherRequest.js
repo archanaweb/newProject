@@ -6,7 +6,6 @@ export function requestFetchPublisher({
   pageIndex,
   pageSize,
   statusFilterValue,
-  countryFilterValue,
   managerFilterValue,
 }) {
   const payload = {

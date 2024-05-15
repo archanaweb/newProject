@@ -28,12 +28,11 @@ const PublisherTable  = () => {
 
     useEffect(() => {
         if(status) {
-            dispatch(setStatusFilterValue({status}))
+            dispatch(setStatusFilterValue({status: [status]}))
         } else {
-            dispatch(setStatusFilterValue({status: ''}))   
+            dispatch(setStatusFilterValue({status: []}))   
         }
-        dispatch(dispatch(setManagerFilterValue({manager: ''})))
-        dispatch(setCountryFilterValue({country: ''}))
+        dispatch(dispatch(setManagerFilterValue({manager: []})))
     }, [dispatch, status]);
 
     const fetchData = useCallback(({ pageSize, pageIndex }) => {
