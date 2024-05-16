@@ -16,12 +16,19 @@ const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched,
     }, [value]);
 
 
-    const handleChange = (selectedTime) => {
-        console.log('selected time<><>', selectedTime)
+    const handleInputChange = (selectedTime) => {
+        console.log("Time selected is: ", selectedTime)
         // const formattedDate = format(selectedDate, 'yyyy-MM-dd hh:mm:ss aa')
         // this is going to call setFieldValue and manually update values.topcis
         onChange(name, selectedTime);
     };
+    const handleTimeChange = (selectedTime) => {
+        console.log('selected time<>', selectedTime)
+        // const formattedDate = format(selectedDate, 'yyyy-MM-dd hh:mm:ss aa')
+        // this is going to call setFieldValue and manually update values.topcis
+        setTime(selectedTime)
+    };
+
 
     const handleBlur = () => {
         // this is going to call setFieldTouched and manually update touched.topcis
@@ -36,12 +43,13 @@ const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched,
                 placeholder="hh : mm : ss a"
                 useTwelveHourFormat={true}
                 showClockIcon={true}
-                showCloseIcon={true}
-                allowBackdrop={true}
+                showCloseIcon={false}
                 className="form-control" 
                 selected={time} 
-                onChange={(time) => handleChange(time)} 
-                onBlur={handleBlur} />
+                onTimeChange={handleTimeChange} 
+                onInputChange={handleInputChange}
+                onBlur={handleBlur} 
+                allowBackdrop={true}/>
             {!!error && touched && (
                 <div className='error'>{error}</div>
             )} 

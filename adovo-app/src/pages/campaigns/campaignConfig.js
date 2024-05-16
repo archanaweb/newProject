@@ -105,7 +105,6 @@ export const campaignInitialValues = {
     dailyStartStop: false,
     startTime: '',
     stopTime: '',
-    expiryDate: '', 
     categoryList: [],   
     previewUrl: '',
     trackingUrl: '',

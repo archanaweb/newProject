@@ -24,8 +24,8 @@ function TrackingPaymentDetails({
         <label className="fancy">
             Preview Url
             </label>
-            <Field as='textarea' className="form-control" name="previewurl"  />
-            {/* <ErrorMessage name="previewurl" component={TextError} /> */}
+            <Field as='textarea' className="form-control" name="previewUrl"  />
+            {/* <ErrorMessage name="previewUrl" component={TextError} /> */}
           </div>
         </div>
         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
@@ -34,7 +34,7 @@ function TrackingPaymentDetails({
               Tracking Link<span className="redstar">*</span>
             </label>
             <Field as='textarea'  className="form-control" name="trackingUrl"  />
-            {/* <ErrorMessage name="previewurl" component={TextError} /> */}
+            <ErrorMessage name="trackingUrl" component={TextError} />
           </div>
         </div>
         <div className="col-md-6 mb-3">
@@ -87,7 +87,7 @@ function TrackingPaymentDetails({
             Trafficback Url
             </label>
             <Field as='textarea' className="form-control" name="trafficBackUrl"  />
-            {/* <ErrorMessage name="previewurl" component={TextError} /> */}
+            {/* <ErrorMessage name="trafficBackUrl" component={TextError} /> */}
           </div>
         </div>
           <div className="col-md-6 mb-3">

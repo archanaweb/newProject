@@ -18,6 +18,7 @@ import TextError from '../../../../components/Form/TextError';
 import ReactDatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import TimePicker from '@ashwinthomas/react-time-picker-dropdown';
+import TimePickerSelect from '../../../../components/Form/TimePicker';
 
 const BasicDetail = ({
   values,
@@ -52,10 +53,6 @@ const BasicDetail = ({
   const categories = useSelector((state) => state.campaign.categories);
   const verticals = useSelector((state) => state.campaign.verticals);
   const dispatch = useDispatch();
-
-  const handleTimeChange = (value)=> {
-    setTimeValue(value)
-  }
 
   return (
     <div className="tab-pane fade rounded show active">
@@ -164,50 +161,29 @@ const BasicDetail = ({
           {/* <Field name="description" as="textarea" className="form-control" /> */}
                 {editor === 'desc' && <CKEditor
                             editor={ ClassicEditor }
-                            data="<p>Write description here...</p>"
-                            onReady={ editor => {
-                                // You can store the "editor" and use when it is needed.
-                                console.log( 'Editor is ready to use!', editor );
-                            } }
+                            data={values.description}
                             onChange={(event, editor) => {
                               const data = editor.getData();
-                              const evnt = {
-                                  target : {
-                                      name : 'description',
-                                      value : values.description
-                                  }};
+                              setFieldValue('description', data);
+                              }}
+                              config={{
+                                placeholder: 'Type your description...',
                               }}
                         />}
                 {editor === 'privateNote' && <CKEditor
                             editor={ ClassicEditor }
-                            data="<p>Write privateNote here...</p>"
-                            onReady={ editor => {
-                                // You can store the "editor" and use when it is needed.
-                                console.log( 'Editor is ready to use!', editor );
-                            } }
+                            data={values.privateNotes}
                             onChange={(event, editor) => {
                               const data = editor.getData();
-                              const evnt = {
-                                  target : {
-                                      name : 'privateNotes',
-                                      value : values.privateNotes
-                                  }};
+                              setFieldValue('privateNotes', data);
                               }}
                         />}
                 {editor === 'offerTerms' && <CKEditor
                             editor={ ClassicEditor }
-                            data="<p>Write offerTerms here...</p>"
-                            onReady={ editor => {
-                                // You can store the "editor" and use when it is needed.
-                                console.log( 'Editor is ready to use!', editor );
-                            } }
+                            data={values.campaignTerm}
                             onChange={(event, editor) => {
                               const data = editor.getData();
-                              const evnt = {
-                                  target : {
-                                      name : 'campaignTerm',
-                                      value : values.campaignTerm
-                                  }};
+                              setFieldValue('campaignTerm', data);
                               }}
                         />}
 
@@ -415,15 +391,10 @@ const BasicDetail = ({
                               error={errors.endDate}
                               touched={touched.endDate} />                    
                         </div>
-                        <div className="col-md-3">  
-                        <label>Start</label>
-                                <TimePicker
+                        <div className="col-md-3">
+                                <TimePickerSelect
                                   name="startTime"
-                                  defaultValue={timeValue}
-                                  useTwelveHourFormat={true}
-                                  onTimeChange={handleTimeChange} 
-                                  showCloseIcon={false}  
-                                  showClockIcon={true}   
+                                  title='Start'
                                   value={values.startTime}
                                   onChange={setFieldValue}
                                   onBlur={setFieldTouched}
@@ -432,14 +403,9 @@ const BasicDetail = ({
                               />
                         </div>
                         <div className="col-md-3">  
-                        <label>Stop</label>
-                                <TimePicker
+                                <TimePickerSelect
                                   name="stopTime"
-                                  defaultValue={timeValue}
-                                  useTwelveHourFormat={true}
-                                  onTimeChange={handleTimeChange} 
-                                  showCloseIcon={false}  
-                                  showClockIcon={true}     
+                                  title='Stop'    
                                   value={values.stopTime}
                                   onChange={setFieldValue}
                                   onBlur={setFieldTouched}
@@ -464,6 +430,9 @@ const BasicDetail = ({
                       
                         </div>
                 </div>
+                {/* <div>
+                  <TimePicker />
+                </div> */}
         </div>
       </div>
   );
