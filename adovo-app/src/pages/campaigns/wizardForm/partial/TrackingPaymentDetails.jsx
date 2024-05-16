@@ -22,7 +22,7 @@ function TrackingPaymentDetails({
         <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
         <div className="form-group">
         <label className="fancy">
-            Preview Url<span className="redstar">*</span>
+            Preview Url
             </label>
             <Field as='textarea' className="form-control" name="previewurl"  />
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
@@ -33,7 +33,7 @@ function TrackingPaymentDetails({
             <label className="fancy">
               Tracking Link<span className="redstar">*</span>
             </label>
-            <Field as='textarea'  className="form-control" name="trackinglink"  />
+            <Field as='textarea'  className="form-control" name="trackingUrl"  />
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
@@ -84,9 +84,9 @@ function TrackingPaymentDetails({
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
         <div className="form-group">
         <label className="fancy">
-            Trafficback Url<span className="redstar">*</span>
+            Trafficback Url
             </label>
-            <Field as='textarea' className="form-control" name="trackinglink"  />
+            <Field as='textarea' className="form-control" name="trafficBackUrl"  />
             {/* <ErrorMessage name="previewurl" component={TextError} /> */}
           </div>
         </div>
@@ -116,7 +116,7 @@ function TrackingPaymentDetails({
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
             <div className="col-md-12 mb-3">
                 <label className="fancy d-block">
-                Geo<span className="redstar">*</span>
+                Geo
                 </label>
                 <MultiSelectComponent
                 options={countries}
@@ -171,8 +171,14 @@ function TrackingPaymentDetails({
                 </div>
 
                 <div className="col-md-12 mb-3">
-                    <label className="fancy">Unique Click Session Duration</label>
-                    <Field type="text" className="form-control" name="uniqueClickSessionDuration" />
+                    <label className="fancy"> Click Impression Session Duration</label>
+                    <Field type="text" className="form-control" name="clickImpressionSessionLifespan" />
+                    {/* <p className="help">Format: 1y2m3w4d5h6i7s<br/>
+                    Scales must be one from: y(year), m(month), w(week), d(day), h(hour), i(minute), s(second)</p> */}
+                </div>
+                <div className="col-md-12 mb-3">
+                    <label className="fancy"> Minimum Click Impression Session Duration</label>
+                    <Field type="text" className="form-control" name="minimumClickImpressionSessionLifespan" />
                     {/* <p className="help">Format: 1y2m3w4d5h6i7s<br/>
                     Scales must be one from: y(year), m(month), w(week), d(day), h(hour), i(minute), s(second)</p> */}
                 </div>
@@ -181,16 +187,16 @@ function TrackingPaymentDetails({
                     <label className="fancy">Devices</label>
                     <MultiSelectComponent
                         options={DevicesOptions}
-                        name="devices"
-                        value={values.devices}
+                        name="deviceList"
+                        value={values.deviceList}
                         onChange={setFieldValue}
                         onBlur={setFieldTouched}
-                        error={errors.devices}
-                        touched={touched.devices} />
+                        error={errors.deviceList}
+                        touched={touched.deviceList} />
                     <p className="help m-0">Device to be used when working with smart link</p>
                 </div>
 
-                <div className="col-md-12 mb-3">            
+                {/* <div className="col-md-12 mb-3">            
                     <label className="fancy">Operating System</label>
                     <SelectComponent
                         options={OperatingSystemOptions}
@@ -200,18 +206,42 @@ function TrackingPaymentDetails({
                         onBlur={setFieldTouched}
                         error={errors.operatingSystem}
                         touched={touched.operatingSystem} />
-                </div>
+                </div> */}
                 
-                    <div className='mb-3'>
-                  <label className="fancy">Deep Link</label>
+                <div className='mb-3'>
+                <label className="fancy">Deep Link</label>
                 <div className="col-md-12 mb-3">                   
                     <Radio 
-                      name='Deep Link'
+                      name='allowDeepLink'
                       label='enabled'
                       value='enabled'
                      />
                     <Radio 
-                      name='Deep Link'
+                      name='allowDeepLink'
+                      label='disabled'
+                      value='disabled'
+                     />
+                    {/* <SelectComponent
+                        options={DeepLinkOptions}
+                        name="deepLink"
+                        value={values.deepLink}
+                        onChange={setFieldValue}
+                        onBlur={setFieldTouched}
+                        error={errors.deepLink}
+                        touched={touched.deepLink} /> */}
+                    <p className="help">Used to Enable/Disable Deep Link option while generating tracking link.</p>
+                </div>
+                </div>
+                <div className='mb-3'>
+                <label className="fancy">Allow Impression</label>
+                <div className="col-md-12 mb-3">                   
+                    <Radio 
+                      name='allowImpression'
+                      label='enabled'
+                      value='enabled'
+                     />
+                    <Radio 
+                      name='allowImpression'
                       label='disabled'
                       value='disabled'
                      />

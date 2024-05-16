@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styled from "styled-components";
+import { format } from 'date-fns';
 
 const DatepickerWrapper = styled.div`
     .react-datepicker{
@@ -65,16 +66,21 @@ const Datepicker = ({name, title, value, onChange, onBlur, error, touched, }) =>
     
     useEffect(() => {
         if(value) {
+            // console.log('datevalue',)
             setDate(new Date(value));
         } else {
             onChange(name, new Date().toISOString().split('T')[0]);
+            
         }
     }, [value]);
 
 
     const handleChange = (selectedDate) => {
+        console.log('selected date<><>', selectedDate)
+        const formattedDate = format(selectedDate, 'yyyy-MM-dd hh:mm:ss aa')
+        console.log('formatted date<><>', formattedDate.toLowerCase())
         // this is going to call setFieldValue and manually update values.topcis
-        onChange(name, selectedDate.toISOString().split('T')[0]);
+        onChange(name, formattedDate.toLowerCase());
     };
 
     const handleBlur = () => {

@@ -10,7 +10,6 @@ const PushMenu = () => {
                 <button className="sidebar-toggle" onClick={() => dispatch(togglePushMenu())} data-toggle="push-menu" role="button">
                     <i className="las la-bars"></i>
                 </button>
-                
             </li>           
         </>
     )

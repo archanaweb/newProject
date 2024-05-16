@@ -22,6 +22,7 @@ import TrackingPaymentDetails from './partial/TrackingPaymentDetails';
 
 const CreateWizardCampaign = () => {
 const [step, setStep] = useState(1);
+const [scrolled, setScrolled] = useState(false);
 
   const { id } = useParams();
   const [pending, setPending] = useState(false);
@@ -30,6 +31,22 @@ const [step, setStep] = useState(1);
   const formikRef = useRef(null);
 
   const dispatch = useDispatch();
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 72) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    
+    // Cleanup the event listener on component unmount
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     async function fetchCampaign() {
@@ -99,7 +116,7 @@ const [step, setStep] = useState(1);
             <WizardFormWrapper className="form-wrapper">
               <div className="header bg-white rounded">
                 <div className="container-fluid px-0">
-                  <div className='top-tabs'>
+                  <div className={!scrolled? 'top-tabs': 'top-tabs fixed-tab'}>
                   <div className='p-1 d-flex justify-content-start align-items-center gap-3'>
                             <div className={step === 1 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(1)}>
                               <span>General Information</span>
@@ -119,8 +136,9 @@ const [step, setStep] = useState(1);
                             </div>
                         </div> 
                   </div>
-                  <div className="row form-sticky">
-                    <div className="col-md-9 right-container">
+                  <div className='form-container'>
+                  <div className="form-sticky">
+                    <div className="right-container">
                       <div className="">
                         <Form className='addForm'>
                          { step === 1 && <> <BasicDetail
@@ -151,8 +169,8 @@ const [step, setStep] = useState(1);
                         </Form>
                       </div>
                     </div>
-                    <div className='col-md-3'>
-                        {/* <div className='stepsWrap p-3 primary_bg'>
+                    {/* <div className='col-md-3'>
+                        <div className='stepsWrap p-3 primary_bg'>
                             <div className={step === 1 ? 'd-flex flex-column align-items-center text-white stepItem active mb-2' : 'd-flex flex-column align-items-center text-white stepItem mb-2'}>
                                 <i class="fa-regular fa-user"></i> 
                                 <span>1. Basic Information</span>
@@ -173,8 +191,9 @@ const [step, setStep] = useState(1);
                                 <span>4. Targeting</span>
                                 <div className='stepProgress'></div>
                             </div>
-                        </div> */}
-                    </div>
+                        </div>
+                    </div> */}
+                  </div>
                   </div>
                 </div>
               </div>

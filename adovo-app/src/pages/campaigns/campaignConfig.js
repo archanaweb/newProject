@@ -90,29 +90,26 @@ export const columnConfig = [
 
 export const campaignInitialValues = {
     advertiserId: '',
+    managerId: '',
     externalOfferId: '',
-    title: '',
-    description: '',    
-    kpiDescription: '',
-    privateNote: '',
-    offerTerms: '',
+    title: '',   
+    description: '',
+    privateNotes: '',
+    campaignTerm: '',
     trafficSourceList: [], 
-    status: '',  
+    status: '', 
+    notifyStatusChange: false, 
     privacy: '', 
     startDate: '',
     endDate: '',
+    dailyStartStop: false,
     startTime: '',
     stopTime: '',
     expiryDate: '', 
-    categoryList: [], 
-    verticalList: [], 
-    incentiveList: [], 
-    isFeatured: false, 
-    notes: '',   
-
+    categoryList: [],   
     previewUrl: '',
     trackingUrl: '',
-
+    trafficBackUrl:'',
     paymentType: '',
     paymentCurrency: '',
     revenue: '',
@@ -121,43 +118,46 @@ export const campaignInitialValues = {
     geoList: [],
     appName: '',
     appId: '',
-    devices: [],
-    operatingSystem: ''
+    redirectType: '',
+    clickImpressionSessionLifespan: '',
+    minimumClickImpressionSessionLifespan: '',
+    deviceList: [],
+    allowDeepLink: false,
+    allowImpression: false
 }
 
 export const validationSchemaAdd = Yup.object({
     // objective: Yup.string()
     //     .required(REQ_FIELD_ERROR_MSG),
-    // title: Yup.string()
-    //     .min(2, 'Minimum should be 2 characters')
-    //     .required(REQ_FIELD_ERROR_MSG),
-    // status: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),
-    // advertiserId: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),      
-    // privacy: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),  
+    title: Yup.string()
+        .min(2, 'Minimum should be 2 characters')
+        .required(REQ_FIELD_ERROR_MSG),
+    status: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),
+    advertiserId: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),      
+    privacy: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),  
 
     // trackingUrl: Yup.string()
     //     .required(REQ_FIELD_ERROR_MSG),
     
-    // paymentType: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG), 
-    // paymentCurrency: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),   
-    // revenue: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),      
-    // payout: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),  
-    // goal: Yup.string()
-    //     .required(REQ_FIELD_ERROR_MSG),
+    paymentType: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG), 
+    paymentCurrency: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),   
+    revenue: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),      
+    payout: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),  
+    goal: Yup.string()
+        .required(REQ_FIELD_ERROR_MSG),
     // geoList: Yup.array()
     //     .min(1, REQ_FIELD_ERROR_MSG)
     //     .required(REQ_FIELD_ERROR_MSG),
 });
 
 export const validationSchemaEdit = Yup.object({
-    
     objective: Yup.string()
         .required(REQ_FIELD_ERROR_MSG),
     title: Yup.string()

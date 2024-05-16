@@ -5,6 +5,9 @@ export const PublisherList = styled.div`
     border: none;
     // box-shadow: 0px 2px 12px #c4c4c44a;
 }
+.main-content{
+    background: #ececec;
+}
 .statusInactive {
     bbackground: #fafafa;
     padding: 4px 8px;
@@ -31,8 +34,10 @@ export const PublisherList = styled.div`
     .topFilter {
         display: block;
         flex-wrap: nowrap;
-        padding: 6px 0px;
+        padding: 10px;
         background: #fff;
+        border-radius: 4px 4px 0 0;
+        border-bottom: 1px solid #ddd;
         .selectAction[disabled] {
             display: none;
         }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Field, ErrorMessage } from 'formik';
+import { Field, ErrorMessage, useFormik } from 'formik';
 import { useSelector, useDispatch } from 'react-redux';
 
 import CategoryPopup from './CategoryPopup';
@@ -41,6 +41,7 @@ const BasicDetail = ({
   const categories = useSelector((state) => state.campaign.categories);
   const verticals = useSelector((state) => state.campaign.verticals);
   const dispatch = useDispatch();
+  const formik = useFormik()
 
   return (
     <div className="tab-pane fade rounded show active px-4">

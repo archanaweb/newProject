@@ -295,9 +295,7 @@ export const WizardFormWrapper = styled.div`
         border-radius: 2px;
     }
     .top-tabs{
-        border-bottom: 1px solid #d3d3d3;
-        position: fixed;
-        top: 37px;
+        border-bottom: 1px solid #d3d3d3;]
         height: 70px;
         width: 100%;
         background: #fff;
@@ -305,6 +303,10 @@ export const WizardFormWrapper = styled.div`
         padding-top: 20px;
         box-shadow: 0 0px 4px #34343445;
         padding-left: 15px;
+    }
+    .top-tabs.fixed-tab {
+        position: fixed;
+        top: 0;
     }
     .stepItem{
         opacity: .5;
@@ -354,6 +356,10 @@ export const WizardFormWrapper = styled.div`
         color: #474747;
         font-size: 20px;
     }
+    .form-container{
+        background: #eee;
+        padding: 20px;
+    }
     .fileUpload input{display:none}
     .fileUpload {
         padding: .7rem 1.5rem;
@@ -393,9 +399,12 @@ export const WizardFormWrapper = styled.div`
         border-radius: 14px;
        }
        .form-sticky{
-        padding-top: 72px;
-        padding-left: 20px;
-        background: #fafafa;
+        padding: 10px;
+        background: #fff;
+        width: 75%;
+        margin: auto;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px 0 #3434343d;
        }
        .time-enable .switch {
         display: inline-block;

@@ -46,6 +46,9 @@ const BasicDetail = ({
   const advertisers = useSelector(
     (state) => state.advertiser.dropdownAdvertisers
   );
+  // const managers = useSelector(
+  //   (state) => state.manager.dropdownAdvertisers
+  // );
   const categories = useSelector((state) => state.campaign.categories);
   const verticals = useSelector((state) => state.campaign.verticals);
   const dispatch = useDispatch();
@@ -95,10 +98,29 @@ const BasicDetail = ({
           </p> */}
         </div>
         </div>
+    <div className='d-flex justify-content-between align-items-center gap-4 mb-3'>
+        <div className="form-group">
+          <label className="fancy">
+            Manager<span className="redstar">*</span>
+          </label>
+          <SelectComponent
+            options={advertisers}
+            name="managerId"
+            value={values.managerId}
+            onChange={setFieldValue}
+            onBlur={setFieldTouched}
+            error={errors.managerId}
+            touched={touched.managerId}
+          />
+          {/* <p className="m-0 help">
+            Select the advertiser from which you have received this campaign
+          </p> */}
+        </div>
+        </div>
       <div className='mb-3'>
         <div className="form-group">
         <label className="fancy">
-            External Offer Id<span className="redstar">*</span>
+            External Offer Id
             </label>
             <Field type="text" className="form-control" name="externalOfferId" />
             <ErrorMessage name="name" component={TextError} />
@@ -138,7 +160,6 @@ const BasicDetail = ({
               <span onClick={()=> setEditor('desc')} className={editor === 'desc' ? 'editorActive' : ''}>Description</span>
               <span onClick={()=> setEditor('privateNote')} className={editor === 'privateNote' ? 'editorActive' : ''}>Private Note</span>
               <span onClick={()=> setEditor('offerTerms')} className={editor === 'offerTerms' ? 'editorActive' : ''}>Offer Terms</span>
-              <span onClick={()=> setEditor('kpi')} className={editor === 'kpi' ? 'editorActive' : ''}>Kpi</span>
           </label>
           {/* <Field name="description" as="textarea" className="form-control" /> */}
                 {editor === 'desc' && <CKEditor
@@ -148,15 +169,14 @@ const BasicDetail = ({
                                 // You can store the "editor" and use when it is needed.
                                 console.log( 'Editor is ready to use!', editor );
                             } }
-                            onChange={ ( event ) => {
-                                console.log( event );
-                            } }
-                            onBlur={ ( event, editor ) => {
-                                console.log( 'Blur.', editor );
-                            } }
-                            onFocus={ ( event, editor ) => {
-                                console.log( 'Focus.', editor );
-                            } }
+                            onChange={(event, editor) => {
+                              const data = editor.getData();
+                              const evnt = {
+                                  target : {
+                                      name : 'description',
+                                      value : values.description
+                                  }};
+                              }}
                         />}
                 {editor === 'privateNote' && <CKEditor
                             editor={ ClassicEditor }
@@ -165,15 +185,14 @@ const BasicDetail = ({
                                 // You can store the "editor" and use when it is needed.
                                 console.log( 'Editor is ready to use!', editor );
                             } }
-                            onChange={ ( event ) => {
-                                console.log( event );
-                            } }
-                            onBlur={ ( event, editor ) => {
-                                console.log( 'Blur.', editor );
-                            } }
-                            onFocus={ ( event, editor ) => {
-                                console.log( 'Focus.', editor );
-                            } }
+                            onChange={(event, editor) => {
+                              const data = editor.getData();
+                              const evnt = {
+                                  target : {
+                                      name : 'privateNotes',
+                                      value : values.privateNotes
+                                  }};
+                              }}
                         />}
                 {editor === 'offerTerms' && <CKEditor
                             editor={ ClassicEditor }
@@ -182,34 +201,16 @@ const BasicDetail = ({
                                 // You can store the "editor" and use when it is needed.
                                 console.log( 'Editor is ready to use!', editor );
                             } }
-                            onChange={ ( event ) => {
-                                console.log( event );
-                            } }
-                            onBlur={ ( event, editor ) => {
-                                console.log( 'Blur.', editor );
-                            } }
-                            onFocus={ ( event, editor ) => {
-                                console.log( 'Focus.', editor );
-                            } }
+                            onChange={(event, editor) => {
+                              const data = editor.getData();
+                              const evnt = {
+                                  target : {
+                                      name : 'campaignTerm',
+                                      value : values.campaignTerm
+                                  }};
+                              }}
                         />}
 
-                {editor === 'kpi' &&  <CKEditor
-                    editor={ ClassicEditor }
-                    data="<p>Write kpi here...</p>"
-                    onReady={ editor => {
-                        // You can store the "editor" and use when it is needed.
-                        console.log( 'Editor is ready to use!', editor );
-                    } }
-                    onChange={ ( event ) => {
-                        console.log( event );
-                    } }
-                    onBlur={ ( event, editor ) => {
-                        console.log( 'Blur.', editor );
-                    } }
-                    onFocus={ ( event, editor ) => {
-                        console.log( 'Focus.', editor );
-                    } }
-                />}
         </div>
 
         {/* <div className="col-md-12 mb-3">
@@ -296,16 +297,16 @@ const BasicDetail = ({
         </div>
         <div className="col-md-12 mb-3">
           <label className="fancy">
-            Offer Visibility<span className="redstar">*</span>
+            Privacy<span className="redstar">*</span>
           </label>
           <SelectComponent
             options={VisibilityOptions}
-            name="offerVigibility"
-            value={values.offerVigibility}
+            name="privacy"
+            value={values.privacy}
             onChange={setFieldValue}
             onBlur={setFieldTouched}
-            error={errors.offerVigibility}
-            touched={touched.offerVigibility}
+            error={errors.privacy}
+            touched={touched.privacy}
           />
           {/* <ul className="form-help">
             <li>Active: active campaign can be run</li>
@@ -376,7 +377,7 @@ const BasicDetail = ({
                   <label className=''>Daily Start/Stop</label>
                           <div className='d-flex justify-content-start align-items-center gap-1 time-enable'>
                             <span className="switch">
-                              <input id="switch-rounded" type="checkbox" />
+                              <Field id="switch-rounded" type="checkbox" name='dailyStartStop' />
                               <label for="switch-rounded"></label>
                             </span>
                           </div>
@@ -395,43 +396,55 @@ const BasicDetail = ({
                         */}
                         <div className="col-md-3">                     
                             <Datepicker
-                                name="campaignStartDate"
+                                name="startDate"
                                 title="Start Date"
-                                value={values.campaignStartDate}
+                                value={values.startDate}
                                 onChange={setFieldValue}
                                 onBlur={setFieldTouched}
-                                error={errors.campaignStartDate}
-                                touched={touched.campaignStartDate}
+                                error={errors.startDate}
+                                touched={touched.startDate}
                                />
                         </div>
                         <div className="col-md-3">  
                             <Datepicker
-                              name="campaignEndDate"
+                              name="endDate"
                               title="End Date"
-                              value={values.campaignEndDate}
+                              value={values.endDate}
                               onChange={setFieldValue}
                               onBlur={setFieldTouched}
-                              error={errors.campaignEndDate}
-                              touched={touched.campaignEndDate} />                    
+                              error={errors.endDate}
+                              touched={touched.endDate} />                    
                         </div>
                         <div className="col-md-3">  
                         <label>Start</label>
                                 <TimePicker
+                                  name="startTime"
                                   defaultValue={timeValue}
                                   useTwelveHourFormat={true}
                                   onTimeChange={handleTimeChange} 
                                   showCloseIcon={false}  
-                                  showClockIcon={true}     
+                                  showClockIcon={true}   
+                                  value={values.startTime}
+                                  onChange={setFieldValue}
+                                  onBlur={setFieldTouched}
+                                  error={errors.startTime}
+                                  touched={touched.startTime}  
                               />
                         </div>
                         <div className="col-md-3">  
                         <label>Stop</label>
                                 <TimePicker
+                                  name="stopTime"
                                   defaultValue={timeValue}
                                   useTwelveHourFormat={true}
                                   onTimeChange={handleTimeChange} 
                                   showCloseIcon={false}  
                                   showClockIcon={true}     
+                                  value={values.stopTime}
+                                  onChange={setFieldValue}
+                                  onBlur={setFieldTouched}
+                                  error={errors.stopTime}
+                                  touched={touched.stopTime} 
                               />
                         </div>
                        

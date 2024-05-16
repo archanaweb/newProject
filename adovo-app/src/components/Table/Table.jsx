@@ -134,7 +134,7 @@ const Table = ({
           </table>
         </div>
       </TableWrapper>
-      <TablePaginate className="pagination justigy-content-between p-2">
+      <TablePaginate className="pagination justigy-content-between p-2 bg-white">
         <div className="totalResult col-lg-5">
           <p className="m-0 mt-2">
             Showing{' '}

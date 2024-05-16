@@ -114,7 +114,7 @@ const TopFilter = ({ openModal, setOpenModal }) => {
           <div className="d-flex justify-content-start align-items-center gap-2">
             <CheckPermission permission={CREATE_PUBLISHER}>
               <button
-                className="btnaddPublisher btn-link rounded text-white primary_bg"
+                className="btnaddPublisher btn-link rounded add_btn"
                 onClick={() => setOpenModal(true)}
               >
                 <i className="fa-solid fa-user-plus"></i> Add New

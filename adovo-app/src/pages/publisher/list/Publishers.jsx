@@ -27,8 +27,8 @@ const Publishers  = () => {
         {/* <h3 className="py-3 px-2 h6 text-primary bg-white "><i className="fa-solid fa-user-group"></i> Publishers</h3> */}
             <PublisherList className="row m-0">
                 <div className="col-lg-12 p-0">
-                    <div className="card equalHeight-1 bg-shadow mb-4 list list_box">
-                        <div className="card-body p-2">
+                    <div className="card equalHeight-1 bg-shadow list list_box">
+                        <div className="card-body p-2 py-3 main-content">
                             <TopFilter setOpenModal={setOpenModal}  openModal={openModal}/>
                             <PublisherTable setOpenModal={setOpenModal}/>
                         </div>

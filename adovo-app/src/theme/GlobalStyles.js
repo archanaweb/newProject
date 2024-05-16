@@ -15,6 +15,9 @@ const GlobalStyles = createGlobalStyle`
       color: #6c757d;
       font-weight: 400;
     }
+    button, input, optgroup, select, textarea{
+      font-family: 'Open Sans';
+    }
     .link-text {
       color: #606060e8 !important;
       font-weight: bold;
@@ -188,6 +191,17 @@ input[type=checkbox] + label {
 .primary_bg {
   background: ${props => props.theme.colors.primary}
 }
+.primary_text {
+  color: ${props => props.theme.colors.primary}
+}
+.add_btn:hover {
+  background: ${props => props.theme.colors.primary};
+  color: #fff
+  
+}
+.table-responsive {
+  border-left: 1px solid #ddd;
+}
 .error {
   position: absolute;
   color: red;
@@ -197,6 +211,9 @@ input[type=checkbox] + label {
 }
 .form-group {
   position: relative;
+}
+.opened_modal{
+  overflow: hidden;
 }
 
 `

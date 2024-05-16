@@ -4,7 +4,7 @@ export const ContentWrapper  = styled.div`
     min-height: calc(100vh - 101px);
     // background-color: #f3f3f3;
     background-color: #fff;
-    padding-top: 36px;
+    padding-top: 0px;
     z-index: 800;
     
     &.sidebar-opened {
@@ -94,9 +94,7 @@ export const ContentWrapper  = styled.div`
 
 export const Content = styled.div`
     min-height: 100vh;
-    padding: 10px 8px 10px;
+    padding: 0;
     margin-right: auto;
-    margin-left: auto;   
-    padding-left: 0;
-    padding-bottom: 0;
+    margin-left: auto; 
 `

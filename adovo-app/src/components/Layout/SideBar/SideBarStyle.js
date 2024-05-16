@@ -7,7 +7,7 @@ export const MainSidebar = styled.aside`
       position: fixed;
       top: 0;
       left: 0;
-      padding-top: 52px;
+      padding-top: 12px;
       width: 200px;
       z-index: 810;
       -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
@@ -19,6 +19,31 @@ export const MainSidebar = styled.aside`
       height: calc(100vh - 20px);
       overflow-y: auto;
     }
+    .sidebar-top ul {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      gap: 10px;
+      justify-content: space-around;
+  }
+  .sidebar-top ul svg {
+    height: 20px;
+    width: 125px;
+}
+.sidebar-toggle{
+  background: transparent;
+  border: none;
+}
+
+.sidebar-toggle:focus{
+  outline: none;
+}
+
+.sidebar-toggle .la-bars{
+  color: #222;
+  font-size: 24px;
+  padding: 8px 0 0;
+}
 
     &.sidebar-collapse{
      
