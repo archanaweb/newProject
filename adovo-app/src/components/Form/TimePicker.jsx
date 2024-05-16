@@ -5,7 +5,7 @@ import { format } from 'date-fns';
 import TimePicker from '@ashwinthomas/react-time-picker-dropdown';
 
 const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched, }) => {
-    const [time, setTime] = useState('00:00:00');
+    const [time, setTime] = useState('');
     
     useEffect(() => {
         if(value) {
@@ -20,7 +20,7 @@ const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched,
         console.log("Time selected is: ", selectedTime)
         // const formattedDate = format(selectedDate, 'yyyy-MM-dd hh:mm:ss aa')
         // this is going to call setFieldValue and manually update values.topcis
-        onChange(name, selectedTime);
+        onChange(name, selectedTime.toUpperCase());
     };
     const handleTimeChange = (selectedTime) => {
         console.log('selected time<>', selectedTime)
@@ -39,7 +39,7 @@ const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched,
         <div>
             <label className="fancy">{title}</label>
             <TimePicker
-                defaultValue = "10 : 00: 00 am"
+                defaultValue = ""
                 placeholder="hh : mm : ss a"
                 useTwelveHourFormat={true}
                 showClockIcon={true}
