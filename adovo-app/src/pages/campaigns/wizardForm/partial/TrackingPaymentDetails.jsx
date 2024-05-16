@@ -37,7 +37,7 @@ function TrackingPaymentDetails({
             <ErrorMessage name="trackingUrl" component={TextError} />
           </div>
         </div>
-        <div className="col-md-6 mb-3">
+        <div className="form-group col-md-6 mb-3">
             <label className="fancy">
               Payment type<span className="redstar">*</span>
             </label>
@@ -51,7 +51,7 @@ function TrackingPaymentDetails({
               touched={touched.paymentType}
             />
           </div>
-          <div className="col-md-6 mb-3">
+          <div className="form-group col-md-6 mb-3">
             <label className="fancy">
               Currency<span className="redstar">*</span>
             </label>
@@ -82,22 +82,22 @@ function TrackingPaymentDetails({
           </div>
           </div> */}
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-        <div className="form-group">
-        <label className="fancy">
-            Trafficback Url
-            </label>
-            <Field as='textarea' className="form-control" name="trafficBackUrl"  />
-            {/* <ErrorMessage name="trafficBackUrl" component={TextError} /> */}
-          </div>
+            <div className="form-group">
+            <label className="fancy">
+                Trafficback Url
+                </label>
+                <Field as='textarea' className="form-control" name="trafficBackUrl"  />
+                <ErrorMessage name="trafficBackUrl" component={TextError} />
+              </div>
         </div>
-          <div className="col-md-6 mb-3">
+          <div className="form-group col-md-6 mb-3">
             <label className="fancy">
               Revenue<span className="redstar">*</span>
             </label>
             <Field type="number" className="form-control" name="revenue" />
             <ErrorMessage name="revenue" component={TextError} />
           </div>
-            <div className="col-md-6 mb-3">
+            <div className="form-group col-md-6 mb-3">
                 <label className="fancy">
                 Payout<span className="redstar">*</span>
                 </label>
@@ -105,7 +105,7 @@ function TrackingPaymentDetails({
                 <ErrorMessage name="payout" component={TextError} />
             </div>
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-            <div className="col-md-12 mb-3">
+            <div className="form-group mb-3">
                 <label className="fancy d-block">
                 Goal<span className="redstar">*</span>
                 </label>
@@ -114,7 +114,7 @@ function TrackingPaymentDetails({
             </div>
           </div>
           <div className="d-flex justify-content-between align-items-center gap-4 mb-3">
-            <div className="col-md-12 mb-3">
+            <div className="form-group mb-3">
                 <label className="fancy d-block">
                 Geo
                 </label>
@@ -129,12 +129,12 @@ function TrackingPaymentDetails({
                 />
             </div>
           </div>
-          <div className="col-md-6 mb-3">
+          <div className="form-group col-md-6 mb-3">
                     <label className="fancy">App Name</label>
                     <Field type="text" className="form-control" name="appName" />
                 </div>
 
-                <div className="col-md-6 mb-3">
+                <div className="form-group col-md-6 mb-3">
                     <label className="fancy">App ID</label>
                     <Field  type="text" className="form-control" name="appId" />
                 </div>
@@ -154,8 +154,8 @@ function TrackingPaymentDetails({
             </div>
             </div> */}
 
-                <div className="col-md-12 mb-3">
-                    <label className="fancy">Redirect Type</label>
+                <div className="form-group mb-3">
+                    <label className="fancy">Redirect Type</label><span className="redstar">*</span>
                     <SelectComponent
                         options={RedirectTypeOptions}
                         name="redirectType"
@@ -164,26 +164,27 @@ function TrackingPaymentDetails({
                         onBlur={setFieldTouched}
                         error={errors.redirectType}
                         touched={touched.redirectType} />
+                        <ErrorMessage name="redirectType" component={TextError} />
                     {/* <p className="help mb-1">302 redirect is general (the common and usual redirect method)</p>
                     <p className="help mb-1">HTTP meta-redirect hides referrer the blank page via meta redirect</p>
                     <p className="help mb-1">JS meta-redirect - the referer is hidden via JS-redirect</p>
                     <p className="help">302 redirect with hidden referrer - your tracking domain is used instead of the traffic source (supported by not all the browsers)</p> */}
                 </div>
 
-                <div className="col-md-12 mb-3">
+                <div className="form-group mb-3">
                     <label className="fancy"> Click Impression Session Duration</label>
                     <Field type="text" className="form-control" name="clickImpressionSessionLifespan" />
                     {/* <p className="help">Format: 1y2m3w4d5h6i7s<br/>
                     Scales must be one from: y(year), m(month), w(week), d(day), h(hour), i(minute), s(second)</p> */}
                 </div>
-                <div className="col-md-12 mb-3">
+                <div className="form-group mb-3">
                     <label className="fancy"> Minimum Click Impression Session Duration</label>
                     <Field type="text" className="form-control" name="minimumClickImpressionSessionLifespan" />
                     {/* <p className="help">Format: 1y2m3w4d5h6i7s<br/>
                     Scales must be one from: y(year), m(month), w(week), d(day), h(hour), i(minute), s(second)</p> */}
                 </div>
 
-                <div className="col-md-12 mb-3">                      
+                <div className="form-group mb-3">                      
                     <label className="fancy">Devices</label>
                     <MultiSelectComponent
                         options={DevicesOptions}
@@ -210,7 +211,8 @@ function TrackingPaymentDetails({
                 
                 <div className='mb-3'>
                 <label className="fancy">Deep Link</label>
-                <div className="col-md-12 mb-3">                   
+                <div className="form-group d-flex flex-column"> 
+                <div>                  
                     <Radio 
                       name='allowDeepLink'
                       label='enabled'
@@ -221,20 +223,14 @@ function TrackingPaymentDetails({
                       label='disabled'
                       value='disabled'
                      />
-                    {/* <SelectComponent
-                        options={DeepLinkOptions}
-                        name="deepLink"
-                        value={values.deepLink}
-                        onChange={setFieldValue}
-                        onBlur={setFieldTouched}
-                        error={errors.deepLink}
-                        touched={touched.deepLink} /> */}
-                    <p className="help">Used to Enable/Disable Deep Link option while generating tracking link.</p>
+                     </div>
+                    <p className="help mb-0">Used to Enable/Disable Deep Link option while generating tracking link.</p>
                 </div>
                 </div>
                 <div className='mb-3'>
                 <label className="fancy">Allow Impression</label>
-                <div className="col-md-12 mb-3">                   
+                <div className="form-group d-flex flex-column"> 
+                <div>                  
                     <Radio 
                       name='allowImpression'
                       label='enabled'
@@ -245,6 +241,7 @@ function TrackingPaymentDetails({
                       label='disabled'
                       value='disabled'
                      />
+                     </div>
                     {/* <SelectComponent
                         options={DeepLinkOptions}
                         name="deepLink"
@@ -253,7 +250,7 @@ function TrackingPaymentDetails({
                         onBlur={setFieldTouched}
                         error={errors.deepLink}
                         touched={touched.deepLink} /> */}
-                    <p className="help">Used to Enable/Disable Deep Link option while generating tracking link.</p>
+                    <p className="help mb-0">Used to Enable/Disable Deep Link option while generating tracking link.</p>
                 </div>
                 </div>
                 

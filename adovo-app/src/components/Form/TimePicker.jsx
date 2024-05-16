@@ -4,6 +4,62 @@ import styled from "styled-components";
 import { format } from 'date-fns';
 import TimePicker from '@ashwinthomas/react-time-picker-dropdown';
 
+const StyledTimePicker = styled(TimePicker)`
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .fancy {
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .error {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  .react-time-picker__wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .react-time-picker__inputGroup {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+  }
+
+  .react-time-picker__inputGroup__input {
+    width: 2em;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 5px;
+  }
+
+  .react-time-picker__inputGroup__divider {
+    padding: 0 5px;
+  }
+
+  .react-time-picker__clock {
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  .react-time-picker__button {
+    display: none;
+  }
+`;
+
 const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched, }) => {
     const [time, setTime] = useState('');
     
@@ -38,7 +94,7 @@ const TimePickerSelect = ({name, title, value, onChange, onBlur, error, touched,
     return (
         <div>
             <label className="fancy">{title}</label>
-            <TimePicker
+            <StyledTimePicker
                 defaultValue = ""
                 placeholder="hh : mm : ss a"
                 useTwelveHourFormat={true}

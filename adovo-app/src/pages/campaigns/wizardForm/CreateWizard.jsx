@@ -19,10 +19,10 @@ import BasicDetail from './partial/BasicDetail';
 import Tracking from './partial/Tracking';
 import RevenuePayout from './partial/RevenuePayout';
 import TrackingPaymentDetails from './partial/TrackingPaymentDetails';
+import TopTabs from './partial/TopTabs';
 
 const CreateWizardCampaign = () => {
 const [step, setStep] = useState(1);
-const [scrolled, setScrolled] = useState(false);
 
   const { id } = useParams();
   const [pending, setPending] = useState(false);
@@ -31,22 +31,6 @@ const [scrolled, setScrolled] = useState(false);
   const formikRef = useRef(null);
 
   const dispatch = useDispatch();
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 72) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    
-    // Cleanup the event listener on component unmount
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
 
   useEffect(() => {
     async function fetchCampaign() {
@@ -69,6 +53,7 @@ const [scrolled, setScrolled] = useState(false);
 
   const onSubmit = async (values) => {
     console.log('form data<><>', values)
+    notifyError('this is notify')
     setPending(true);
     dispatch(showLoader());
     const baseUrl = `${BASE_SERVER_URL}/campaigns`;
@@ -97,6 +82,8 @@ const [scrolled, setScrolled] = useState(false);
       .catch((error) => {
         setPending(false);
         dispatch(hideLoader());
+        console.log('Error while createing campaign')
+        // alert(`Error while ${message} campaign!`)
         notifyError(`Error while ${message} campaign!`);
       });
   };
@@ -116,26 +103,7 @@ const [scrolled, setScrolled] = useState(false);
             <WizardFormWrapper className="form-wrapper">
               <div className="header bg-white rounded">
                 <div className="container-fluid px-0">
-                  <div className={!scrolled? 'top-tabs': 'top-tabs fixed-tab'}>
-                  <div className='p-1 d-flex justify-content-start align-items-center gap-3'>
-                            <div className={step === 1 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(1)}>
-                              <span>General Information</span>
-                              <div class="progressStep"></div>
-                            </div>
-                            <div className={step === 2 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(2)}>
-                              <span>Tracking & Payout</span>
-                              <div class="progressStep"></div>
-                            </div>
-                            <div className={step === 3 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(3)}>
-                              <span>Creatives</span>
-                              <div class="progressStep"></div>
-                            </div>
-                            <div className={step === 4 ? 'text-primary stepItem active mb-2' : 'text-primary stepItem mb-2'} onClick={()=> setStep(4)}>
-                              <span>Landing Page</span>
-                              <div class="progressStep"></div>
-                            </div>
-                        </div> 
-                  </div>
+                  <TopTabs step={step} setStep={setStep}/>
                   <div className='form-container'>
                   <div className="form-sticky">
                     <div className="right-container">

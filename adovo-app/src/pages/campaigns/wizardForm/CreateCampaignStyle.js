@@ -466,4 +466,19 @@ export const WizardFormWrapper = styled.div`
         width: 90px;
         border-radius: 12px;
       }
+      .timePickerNew{
+        position: relative;
+      }
+      .rc-time-picker input {
+        border-radius: 6px;
+        border: 1.3px solid #a5a7a9;
+        font-size: 13px;
+        min-height: 38px;
+      }
+      .timePickerNew i{
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        font-size: 12px;
+      }
 `

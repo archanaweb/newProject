@@ -215,6 +215,9 @@ input[type=checkbox] + label {
 .opened_modal{
   overflow: hidden;
 }
+.tp_dropdownWrapper{
+  transform: translateY(-37px) !important;
+}
 
 `
 

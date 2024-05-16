@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Field, ErrorMessage } from 'formik';
 import { useSelector, useDispatch } from 'react-redux';
 
@@ -17,8 +17,9 @@ import { StatusOptions, PrivacyOptions, VisibilityOptions } from '../../campaign
 import TextError from '../../../../components/Form/TextError';
 import ReactDatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import TimePicker from '@ashwinthomas/react-time-picker-dropdown';
 import TimePickerSelect from '../../../../components/Form/TimePicker';
+import TimePicker from 'rc-time-picker';
+import 'rc-time-picker/assets/index.css';
 
 const BasicDetail = ({
   values,
@@ -27,6 +28,8 @@ const BasicDetail = ({
   setFieldTouched,
   touched,
 }) => {
+  const [showTime, setShowTime]= useState(true)
+  const startStop = values.dailyStartStop
   const openCategoryModal = () => {
     setShowCategoryModal(true);
     setShowVerticalModal(false);
@@ -38,6 +41,20 @@ const BasicDetail = ({
     setShowVerticalModal(true);
     dispatch(showModal());
   };
+
+  useEffect(()=> {
+    if(startStop){
+      setShowTime(false)
+    }else{
+      setShowTime(true)
+    }
+  },[startStop])
+
+  const handleTimeChange = (value)=>{
+    console.log('time', value.format('h:mm:ss A'))
+    setFieldValue('startTime', value ? value.format('hh:mm:ss A') : null)
+    setFieldValue('stopTime', value ? value.format('hh:mm:ss A') : null)
+  }
 
   const [showCategoryModal, setShowCategoryModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -59,21 +76,13 @@ const BasicDetail = ({
       <h4 className="mb-3 h3 form-heading"> Details </h4>
       <div className="row m-0">
       <div className="d-flex justify-content-between align-items-start gap-4 mb-3">
-        {/* <div className="form-group">
-          <label>Offer icon</label>
-        <label className="fancy fileUpload">
-          <span>Upload offer image</span>
-            <Field type="file" name="image" id="image" className="form-control" />
-          </label>
-          
-            <ErrorMessage name="name" component={TextError} />
-          </div> */}
+      
           <div className="form-group">
           <label className="fancy">
                Title<span className="redstar">*</span>
             </label>
             <Field type="text" className="form-control" name="title" />
-            <ErrorMessage name="name" component={TextError} />
+            <ErrorMessage name="title" component={TextError} />
           </div>
         </div>
     <div className='d-flex justify-content-between align-items-center gap-4 mb-3'>
@@ -90,6 +99,7 @@ const BasicDetail = ({
             error={errors.advertiserId}
             touched={touched.advertiserId}
           />
+          <ErrorMessage name="advertiserId" component={TextError} />
           {/* <p className="m-0 help">
             Select the advertiser from which you have received this campaign
           </p> */}
@@ -109,6 +119,7 @@ const BasicDetail = ({
             error={errors.managerId}
             touched={touched.managerId}
           />
+          <ErrorMessage name="managerId" component={TextError} />
           {/* <p className="m-0 help">
             Select the advertiser from which you have received this campaign
           </p> */}
@@ -120,12 +131,11 @@ const BasicDetail = ({
             External Offer Id
             </label>
             <Field type="text" className="form-control" name="externalOfferId" />
-            <ErrorMessage name="name" component={TextError} />
+            <ErrorMessage name="externalOfferId" component={TextError} />
           </div>
           </div>
-        <div className="col-md-12 mb-3">
+        <div className="form-group mb-3">
           <label className="fancy">Category</label>
-
           <div className="addFieldWrapper">
             <div className="selectFiledContainer">
               <MultiSelectComponent
@@ -152,7 +162,7 @@ const BasicDetail = ({
           </div>
         </div>
       
-        <div className="col-md-12 mb-3 mt-2">
+        <div className="form-group mb-3 mt-2">
           <label className="fancy tab mb-3">
               <span onClick={()=> setEditor('desc')} className={editor === 'desc' ? 'editorActive' : ''}>Description</span>
               <span onClick={()=> setEditor('privateNote')} className={editor === 'privateNote' ? 'editorActive' : ''}>Private Note</span>
@@ -212,7 +222,7 @@ const BasicDetail = ({
             You can enter the KPI provided by the advertiser
           </p>
         </div> */}
-        <div className="col-md-12 mb-3">
+        <div className="form-group mb-3">
           <label className="fancy d-block">Traffic sources</label>
           <Checkbox
             label="Web sites"
@@ -271,7 +281,7 @@ const BasicDetail = ({
           />
           <Checkbox label="SMSs" name="trafficSourceList" value="SMS" />
         </div>
-        <div className="col-md-12 mb-3">
+        <div className="form-group mb-3">
           <label className="fancy">
             Privacy<span className="redstar">*</span>
           </label>
@@ -284,13 +294,9 @@ const BasicDetail = ({
             error={errors.privacy}
             touched={touched.privacy}
           />
-          {/* <ul className="form-help">
-            <li>Active: active campaign can be run</li>
-            <li>Pause: stop the campaign</li>
-            <li>Disabled: disabled not visible to publisher</li>
-          </ul> */}
+          <ErrorMessage name="privasy" component={TextError} />
         </div>
-        <div className="col-md-12 mb-3">
+        <div className="form-group mb-3">
           <label className="fancy">
             Status<span className="redstar">*</span>
           </label>
@@ -303,50 +309,10 @@ const BasicDetail = ({
             error={errors.status}
             touched={touched.status}
           />
-          {/* <ul className="form-help">
-            <li>Active: active campaign can be run</li>
-            <li>Pause: stop the campaign</li>
-            <li>Disabled: disabled not visible to publisher</li>
-          </ul> */}
+         <ErrorMessage name="status" component={TextError} />
         </div>
-        {/* <div className="col-md-12 mb-3">
-          <label className="fancy">
-            Privacy<span className="redstar">*</span>
-          </label>
-          <SelectComponent
-            options={PrivacyOptions}
-            name="privacy"
-            value={values.privacy}
-            onChange={setFieldValue}
-            onBlur={setFieldTouched}
-            error={errors.privacy}
-            touched={touched.privacy}
-          />
-          <ul className="form-help">
-            <li>Public: all affiliates can see the offer and promote it. </li>
-            <li>
-              Requires Approval: affiliates must send a request and receive
-              approval to promote the offer.
-            </li>
-            <li>
-              Private: no affiliates will see the offer, the manager can share
-              it with certain affiliates.
-            </li>
-          </ul>
-        </div> */}
-        {/* <div className="col-md-12 mb-3">
-          <Datepicker
-            name="expiryDate"
-            title="Expiry Date"
-            value={values.expiryDate}
-            onChange={setFieldValue}
-            onBlur={setFieldTouched}
-            error={errors.expiryDate}
-            touched={touched.expiryDate}
-          />
-        </div> */}
 
-                  <div className="col-md-12 mb-3">
+                  <div className="form-group mb-3">
                     <div className='d-flex'>
                   <label className=" w-50 fancy d-block mb-3 text-primary">Campaign Start/End Date</label>
                   <div className="d-flex justify-content-start align-items-center gap-2 mb-3">
@@ -392,7 +358,8 @@ const BasicDetail = ({
                               touched={touched.endDate} />                    
                         </div>
                         <div className="col-md-3">
-                                <TimePickerSelect
+                          <label>Start</label>
+                                {/* <TimePickerSelect
                                   name="startTime"
                                   title='Start'
                                   value={values.startTime}
@@ -400,10 +367,14 @@ const BasicDetail = ({
                                   onBlur={setFieldTouched}
                                   error={errors.startTime}
                                   touched={touched.startTime}  
-                              />
+                              /> */}
+                              <div className='timePickerNew relative'>
+                                <TimePicker placeholder='select time' name='stopTime' use12Hours onChange={handleTimeChange} disabled={showTime}/>
+                                <i className="fa-solid fa-clock-rotate-left"></i>
+                              </div>
                         </div>
                         <div className="col-md-3">  
-                                <TimePickerSelect
+                                {/* <TimePickerSelect
                                   name="stopTime"
                                   title='Stop'    
                                   value={values.stopTime}
@@ -411,7 +382,12 @@ const BasicDetail = ({
                                   onBlur={setFieldTouched}
                                   error={errors.stopTime}
                                   touched={touched.stopTime} 
-                              />
+                              /> */}
+                               <label>Stop</label>
+                               <div className='timePickerNew relative'>
+                                  <TimePicker placeholder='select time' name='startTime' use12Hours onChange={handleTimeChange} disabled={showTime}/>
+                                  <i className="fa-solid fa-clock-rotate-left"></i>
+                              </div>
                         </div>
                        
                     </div>
