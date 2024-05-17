@@ -6,6 +6,7 @@ import PublisherTable from "./table/PublisherTable";
 import {PublisherList} from "./PublishersStyle";
 import PageLayout from "../../../components/Layout/PageLayout/PageLayout";
 import PublisherForm from "./add/Form";
+import PageHeader from "../../../components/Layout/PageLayout/PageHeader/PageHeader";
 
 const Publishers  = () => {
     const [openModal, setOpenModal] = useState(false)
@@ -26,6 +27,7 @@ const Publishers  = () => {
         <PageLayout>
         {/* <h3 className="py-3 px-2 h6 text-primary bg-white "><i className="fa-solid fa-user-group"></i> Publishers</h3> */}
             <PublisherList className="row m-0">
+        <PageHeader title='Publisher' />
                 <div className="col-lg-12 p-0">
                     <div className="card equalHeight-1 bg-shadow list list_box">
                         <div className="card-body p-2 py-3 main-content">

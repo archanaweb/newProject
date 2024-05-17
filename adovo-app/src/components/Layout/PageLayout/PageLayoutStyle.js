@@ -97,4 +97,5 @@ export const Content = styled.div`
     padding: 0;
     margin-right: auto;
     margin-left: auto; 
+    background: #ececec;
 `

@@ -1,6 +1,7 @@
 import toast from 'react-hot-toast';
 
 export const notifyAlert = (message) => {
+  console.log('errorAlert', message);
     toast(message, {
         duration: 4000,
         position: 'top-center',
@@ -12,6 +13,7 @@ export const notifyAlert = (message) => {
 }
 
 export const notifySuccess = (message) => {
+  console.log('errorMessage', message);
     toast.success(message, {
         duration: 4000,
         position: 'top-center',
@@ -24,6 +26,7 @@ export const notifySuccess = (message) => {
 }
 
 export const notifyError= (message) => {
+  console.log('errorMessage', message);
     toast.error(message, {
         duration: 4000,
         position: 'top-center',

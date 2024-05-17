@@ -66,7 +66,7 @@ const ActionFilter  = () => {
 
     return (
      <div className="actionFilter">
-           {!rowSelected && <> <div className="selectAction rounded">  
+           {!rowSelected && <> <div className="selectAction rounded mb-2">  
                 {/* <CheckPermission permission={UPDATE_PUBLISHER}> */}
                 {/* <Select
                     onChange={(e) => updateStatus(e.target.value)}

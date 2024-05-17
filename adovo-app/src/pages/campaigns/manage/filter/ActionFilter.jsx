@@ -11,7 +11,6 @@ import { CREATE_CAMPAIGN, UPDATE_CAMPAIGN } from "../../../../constants/permissi
 import {showLoader, hideLoader} from '../../../../redux/reducers/ui/loaderSlice';
 
 const ActionFilter  = () => {
-
     const selectedCampaignIds = useSelector(state => state.campaign.selectedCampaignIds);
     const [rowSelected, setRowSelected] = useState(true);
     const dispatch = useDispatch();
@@ -56,55 +55,25 @@ const ActionFilter  = () => {
     }, [selectedCampaignIds]);
 
     return (
-        <div className="topFilter"> 
-
-            <div className="row align-items-center m-0">
-                <div className="col-lg-12 p-0">  
-                    <CheckPermission permission={CREATE_CAMPAIGN}>
-                        <Link to='/wizardCampaign/add' className="btnaddPublisher btn-link mr-2">
-                            <i className="las la-plus font-size-10"></i> Add Offer
-                        </Link>
-                    </CheckPermission>
-                    <CheckPermission permission={UPDATE_CAMPAIGN}>
-                        <button className="btnBulk" onClick={() => updateStatus("ACTIVE")} disabled={rowSelected}>
-                            <i className="las la-check-circle mr-1"></i>Active
-                        </button>
-                        <button className="btnBulk" onClick={() => updateStatus("PAUSED")} disabled={rowSelected}>
-                            <i className="las la-pause-circle mr-1"></i>Paused
-                        </button>
-                        <button className="btnBulk" onClick={() => updateStatus("DISABLED")} disabled={rowSelected}>
-                            <i className="las la-times-circle mr-1"></i>Disabled
-                        </button>
-                        
-                        <button className="btnBulk" onClick={() => updatePrivacy("PUBLIC")} disabled={rowSelected}>
-                            <i className="las la-smile mr-1"></i>Public
-                        </button>
-                        <button className="btnBulk" onClick={() => updatePrivacy("PRIVATE")} disabled={rowSelected}>
-                            <i className="las la-user-circle mr-1"></i>Private
-                        </button>
-                        <button className="btnBulk" onClick={() => updatePrivacy("REQUIRED_APPROVAL")} disabled={rowSelected}>
-                            <i className="las la-play-circle mr-1"></i>Require Approval
-                        </button>
-                    </CheckPermission>
-                    
-                    {/* <a href="#" className="btnBulk float-right">
-                        <i className="las la-chart-pie"></i> Report
-                    </a>
-                    <a href="#" className="btnBulk float-right">
-                    <   i className="las la-bullhorn"></i> Conversion
-                    </a>
-                    <a href="#" className="btnBulk float-right">
-                        <i className="las la-crosshairs"></i> Click
-                    </a>
-                    <button className="btnBulk float-right">
-                        <i className="las la-download mr-1"></i>Export
-                    </button>           */}
-                    
-                </div>
-
-            </div>
-
-        </div>         
+        <div className="actionFilter">
+        {!rowSelected && <> <div className="selectAction rounded  mb-2">  
+             <div>
+                 <p className="mb-0 text-white font-bold">Selected {selectedCampaignIds.length} Publishers</p>
+             </div>
+             <div className="d-flex justify-content-end align-items-center gap-2">
+             <div className="actionOption">
+                 <div className="text-white p-2 px-2 d-flex align-items-center gap-2"><i className="fa-solid fa-battery-three-quarters opacity-75"></i> <span>Change status </span></div>
+             </div>
+             <div className="actionOption">
+                 <div className="text-white p-2 px-2 d-flex align-items-center gap-2"><i className="fa-regular fa-user"></i> <span>Assign Manager </span></div>
+             </div>
+             <div className="actionOption">
+                 <div className="text-white p-2 px-2 d-flex align-items-center gap-2"><i className="fa-regular fa-trash-can"></i> <span>Delete </span></div>
+             </div>
+             </div>
+         </div></>}
+     </div>  
+        
     );
 }
 

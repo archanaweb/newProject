@@ -17,10 +17,10 @@ function SearchList({title, options, dynamicValue}) {
                 <span>{title}</span>
                 <i className="fa-solid fa-xmark"></i>
             </div>
-           {dynamicValue && <div className='searchInput'>
+            <div className='searchInput'>
                 <input type='text' placeholder='Search...'/>
                 <i className="fa-solid fa-magnifying-glass"></i>
-            </div>}
+            </div>
             <div className='pe-1'>
             <div className='searchList pb-0'>
                 {options.map((item)=>  

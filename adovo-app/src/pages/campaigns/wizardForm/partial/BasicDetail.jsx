@@ -61,6 +61,7 @@ const BasicDetail = ({
   const [timeValue, setTimeValue] = useState('00:00:00');
   const [editor, setEditor] = useState('desc');
   const [showVerticalModal, setShowVerticalModal] = useState(false);
+  const users = useSelector(state => state.userDetail.dropdownUsers);
   const advertisers = useSelector(
     (state) => state.advertiser.dropdownAdvertisers
   );
@@ -76,7 +77,6 @@ const BasicDetail = ({
       <h4 className="mb-3 h3 form-heading"> Details </h4>
       <div className="row m-0">
       <div className="d-flex justify-content-between align-items-start gap-4 mb-3">
-      
           <div className="form-group">
           <label className="fancy">
                Title<span className="redstar">*</span>
@@ -111,7 +111,7 @@ const BasicDetail = ({
             Manager<span className="redstar">*</span>
           </label>
           <SelectComponent
-            options={advertisers}
+            options={users}
             name="managerId"
             value={values.managerId}
             onChange={setFieldValue}
@@ -161,7 +161,6 @@ const BasicDetail = ({
             </div>
           </div>
         </div>
-      
         <div className="form-group mb-3 mt-2">
           <label className="fancy tab mb-3">
               <span onClick={()=> setEditor('desc')} className={editor === 'desc' ? 'editorActive' : ''}>Description</span>
@@ -198,7 +197,6 @@ const BasicDetail = ({
                         />}
 
         </div>
-
         {/* <div className="col-md-12 mb-3">
           <label className="fancy">KPI Description (Optional)</label>
           <CKEditor

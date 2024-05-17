@@ -61,12 +61,13 @@ export const TableWrapper = styled.div`
     }
     
     .table tr:nth-child(odd){
-        background: #f3f3f3;
+        background: #fff;
         color: #363636;
     }
     
     .table tr:nth-child(even) td{   
         color: #363636;
+        background: #fbfbfb;
     }
     
     .table tr td{

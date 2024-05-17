@@ -147,7 +147,7 @@ const TopFilter = ({ openModal, setOpenModal }) => {
               </button>
               {showSearchBox && (
                 <div ref={dropdownRef}>
-                  <StaticList
+                  <SearchList
                     title="Manager"
                     options={users}
                     action={setManagerFilterValue}

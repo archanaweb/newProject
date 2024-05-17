@@ -13,7 +13,6 @@ const PageLayout = ({children}) => {
         <ContentWrapper className={pushMenuToggled ? "sidebar-opened" : "sidebar-closed"}>
             <>
             <TrakleadLoader />
-            <PageHeader />
                 <Content className="PageContent">
                     <div className="container-fluid px-0">
                         {children}

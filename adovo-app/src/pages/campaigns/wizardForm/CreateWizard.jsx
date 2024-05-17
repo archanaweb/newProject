@@ -20,6 +20,8 @@ import Tracking from './partial/Tracking';
 import RevenuePayout from './partial/RevenuePayout';
 import TrackingPaymentDetails from './partial/TrackingPaymentDetails';
 import TopTabs from './partial/TopTabs';
+import toast from 'react-hot-toast';
+import PageHeader from '../../../components/Layout/PageLayout/PageHeader/PageHeader';
 
 const CreateWizardCampaign = () => {
 const [step, setStep] = useState(1);
@@ -29,7 +31,6 @@ const [step, setStep] = useState(1);
   const [initialValues, setInitialValues] = useState(campaignInitialValues);
   const navigate = useNavigate();
   const formikRef = useRef(null);
-
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -52,8 +53,6 @@ const [step, setStep] = useState(1);
   }, [id, dispatch]);
 
   const onSubmit = async (values) => {
-    console.log('form data<><>', values)
-    notifyError('this is notify')
     setPending(true);
     dispatch(showLoader());
     const baseUrl = `${BASE_SERVER_URL}/campaigns`;
@@ -74,7 +73,7 @@ const [step, setStep] = useState(1);
       .then((response) => {
         setPending(false);
         dispatch(hideLoader());
-        notifySuccess(`Campaign ${message} successfully`);
+        notifySuccess(`Campaign ${message} successfully`)
         setTimeout(() => {
           navigate('/campaigns/manage');
         }, 100);
@@ -82,8 +81,6 @@ const [step, setStep] = useState(1);
       .catch((error) => {
         setPending(false);
         dispatch(hideLoader());
-        console.log('Error while createing campaign')
-        // alert(`Error while ${message} campaign!`)
         notifyError(`Error while ${message} campaign!`);
       });
   };
@@ -100,6 +97,7 @@ const [step, setStep] = useState(1);
         console.log('formData', values)
         return (
           <PageLayout>
+            <PageHeader title='Add Campaign' />
             <WizardFormWrapper className="form-wrapper">
               <div className="header bg-white rounded">
                 <div className="container-fluid px-0">

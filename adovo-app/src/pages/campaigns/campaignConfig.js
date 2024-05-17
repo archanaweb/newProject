@@ -10,60 +10,107 @@ import { REQ_FIELD_ERROR_MSG } from '../../constants/constants';
 export const columnConfig = [
     {
         Header: 'Id',
-        accessor: 'id',
+        accessor: 'appId',
     },
     {
-        Header: 'Campaign',
+        Header: 'Title',
         accessor: 'title',
         Cell: ({ value, row }) => {
             return (<>
-                <Link className="link-text" to={`/campaign/detail/${row.values.id}`}>{`#${row.values.id} ${value}`}</Link>
+                <Link className="link-text" to={`/campaign/detail/${row.values.id}`}>{`${value}`}</Link>
             </>)
         }
     },
     {
-        Header: 'Status',
-        accessor: 'status',
+        Header: 'Categories',
+        accessor: 'categoryList',
     },
-    {
-        Header: 'Visibility',
-        accessor: 'privacy',
-    },
+    // {
+    //     Header: 'Visibility',
+    //     accessor: 'privacy',
+    // },
     {
         Header: 'Advertiser',
         accessor: 'advertiserId',
         Cell: ({ value}) => {
             const getAdvertiser = useAdvertiser();
             return (<>
-                <Link className="link-text" to={`/advertiser/detail/${value}`}>{`#${value} ${getAdvertiser(value)}`}</Link>
+                <Link className="link-text" to={`/advertiser/detail/${value}`}>{`${getAdvertiser(value)}`}</Link>
             </>)
         }
     },
     {
-        Header: 'Expiry Date',
-        accessor: 'expiryDate',
+        Header: 'Status',
+        accessor: 'status',
         Cell: ({ value }) => {
-            return (<>
-                <span>{value && value!== '' ?  format(new Date(value), 'dd-MM-yyyy'): ''}</span>
-            </>)
-        }
+            return (
+              <>
+                <p
+                  className={
+                    value === 'ACTIVE' ? 'statusActive mb-0' : 'statusInactive mb-0'
+                  }
+                >
+                  {value}
+                </p>
+              </>
+            );
+          },
+    },
+
+    {
+        Header: 'Objective',
+        accessor: 'objective',
     },
     {
-        Header: 'Category',
-        accessor: 'categoryList',
+        Header: 'Privacy',
+        accessor: 'privacy',
     },
     {
-        Header: 'Created',
-        accessor: 'createdAt',
-        Cell: ({ value }) => {
-            return (<>
-                <span>{format(new Date(value), 'dd-MM-yyyy')}</span><br/>
-                <span>{format(new Date(value), 'HH:mm:ss')}</span>
-            </>)
-        }
+        Header: 'Currency',
+        accessor: 'paymentCurrency',
     },
     {
-        Header: ' ',
+        Header: 'Revenue',
+        accessor: 'revenue',
+    },
+    {
+        Header: 'Payout',
+        accessor: 'payout',
+    },
+    {
+        Header: 'Countries',
+        accessor: 'geoList',
+    },
+    {
+        Header: 'External Id',
+        accessor: 'externalOfferId',
+    },
+    {
+        Header: 'Manager Id',
+        accessor: 'managerId',
+    },
+    // {
+    //     Header: 'Expiry Date',
+    //     accessor: 'expiryDate',
+    //     Cell: ({ value }) => {
+    //         return (<>
+    //             <span>{value && value!== '' ?  format(new Date(value), 'dd-MM-yyyy'): ''}</span>
+    //         </>)
+    //     }
+    // },
+
+    // {
+    //     Header: 'Created',
+    //     accessor: 'createdAt',
+    //     Cell: ({ value }) => {
+    //         return (<>
+    //             <span>{format(new Date(value), 'dd-MM-yyyy')}</span><br/>
+    //             <span>{format(new Date(value), 'HH:mm:ss')}</span>
+    //         </>)
+    //     }
+    // },
+    {
+        Header: 'Action',
         Cell: ({ value, row }) => {
             const [show, setShow] = useState('none');
             return (<>
