@@ -32,7 +32,7 @@ const LoginPage  = () => {
             } else if(!/^(?=.{1,64}@)[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(\.[A-Za-z]{2,})$/i.test(values.email)){
                 errors.email = "Invalid Email address"
             }
-
+            
             if(!values.password) {
                 errors.password = "This field is mandatory"
             }
